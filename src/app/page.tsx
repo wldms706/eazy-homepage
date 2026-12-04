@@ -53,7 +53,7 @@ export default function Home() {
       {/* Header */}
       <header className="header">
         <div className="header-inner">
-          <a href="#" className="logo">
+          <a href="/" className="logo">
             EAZY.
           </a>
           <nav className="nav">
@@ -206,7 +206,7 @@ export default function Home() {
                   <span className="price-amount" style={{ color: '#2A5FFF' }}>150,000원 <span style={{ fontSize: '0.7em', color: '#888', fontWeight: 600 }}>(부가세 별도)</span></span>
                   {!isConsultingOpen() && (
                     <span style={{ display: 'inline-block', marginLeft: 8, fontSize: '0.72rem', fontWeight: 800, background: '#1a1a1a', color: '#fff', padding: '3px 10px', borderRadius: 100, verticalAlign: 'middle' }}>
-                      10월 예약 마감
+                      예약 마감 (재오픈 추후 안내)
                     </span>
                   )}
                 </div>
@@ -241,20 +241,10 @@ export default function Home() {
                 </div>
                 <div className="product-price">
                   <span
-                    style={{
-                      fontSize: "0.85rem",
-                      color: "var(--text-light)",
-                      textDecoration: "line-through",
-                    }}
-                  >
-                    월 19,900원
-                  </span>
-                  <span
                     className="price-amount"
-                    style={{ color: "#FF4444" }}
+                    style={{ color: "var(--accent)" }}
                   >
-                    {" "}
-                    SALE 월 9,900원
+                    월 15,900원~
                   </span>
                 </div>
                 <a href="/blogwriter" className="product-btn">
@@ -610,7 +600,7 @@ export default function Home() {
                 >
                   무료 상담 신청
                 </a>
-                <a href="#" className="btn-outline">
+                <a href="/live-reviews" className="btn-outline">
                   다른 사례도 보기
                 </a>
               </div>

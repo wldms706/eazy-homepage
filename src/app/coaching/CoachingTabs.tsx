@@ -133,6 +133,53 @@ export default function CoachingTabs() {
           </p>
         </div>
 
+        {/* 따로 맡기면 얼마일까요? — 가치 비교 */}
+        <div className={styles.valueCard}>
+          <p className={styles.blockLabel}>따로 맡기면 얼마일까요?</p>
+          <h3>같은 작업을 하나씩 맡기면,<br />이렇게 됩니다.</h3>
+          <ul className={styles.valueList}>
+            <li><span>전용 홈페이지 제작</span><strong>55~110만 원+</strong></li>
+            <li><span>릴스 기획·편집 3편</span><strong>60~90만 원+</strong></li>
+            <li><span>네이버 플레이스 정비 + 기자단</span><strong>50~80만 원+</strong></li>
+            <li><span>메타 픽셀·광고 세팅 + 30일 콘텐츠</span><strong>100만 원+</strong></li>
+            <li><span>블로그라이터 PRO 6개월 + 8주 피드백</span><strong>12만 원+</strong></li>
+          </ul>
+          <div className={styles.valueSubtotal}>
+            <span>따로 맡기면 최소 합계</span>
+            <strong>280~400만 원+ <em>(매달 대행비 별도)</em></strong>
+          </div>
+          <div className={styles.valueHighlight}>
+            <span>이지셋업 8주 올인원 패키지</span>
+            <strong>300만 원 <em>(VAT 별도)</em></strong>
+          </div>
+        </div>
+
+        {/* 대행사와 무엇이 다른가요? */}
+        <div className={styles.compareWrap}>
+          <p className={styles.blockLabel}>대행사와 무엇이 다른가요?</p>
+          <h3>끝나고 나면 내 샵에 남는 것이 다릅니다.</h3>
+          <div className={styles.compareGrid}>
+            <div className={styles.compareCard}>
+              <p className={styles.compareTag}>일반 대행사</p>
+              <p className={styles.compareLead}>매달 비용만 나가고 계약 끝나면 0</p>
+              <ul>
+                <li>계정·노하우가 샵에 안 남음</li>
+                <li>담당자와 끝없는 소통 반복</li>
+                <li>샵 색깔 없는 복붙 콘텐츠</li>
+              </ul>
+            </div>
+            <div className={`${styles.compareCard} ${styles.compareCardEazy}`}>
+              <p className={styles.compareTag}>EAZY SETUP</p>
+              <p className={styles.compareLead}>한 번 세팅하면 샵에 자산이 남습니다</p>
+              <ul>
+                <li>홈페이지·릴스·픽셀 영구 보유</li>
+                <li>1인샵 맞춤 기획 + 직접 운영법</li>
+                <li>이후에도 혼자 돌리는 구조 완성</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
         {/* 런칭 특가 — 강조 */}
         <div className="price-card" style={{ padding: "36px 24px", marginBottom: "20px" }}>
           <p style={{ fontSize: "0.85rem", color: "rgba(255,255,255,0.6)", marginBottom: "10px", letterSpacing: "1px" }}>2027년 1월 사전 신청</p>

@@ -72,8 +72,14 @@ export default function CoachingPage() {
         .coaching-page .setup-lead { font-size: clamp(16px, 3.8vw, 20px); color: #d6deef; margin: 26px 0; line-height: 1.8; }
         .coaching-page .setup-slots { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; }
         .coaching-page .setup-slots span { border: 1px solid #536287; border-radius: 10px; padding: 10px 16px; font-weight: 800; }
-        .coaching-page .setup-cost { color: #bfcae0; font-size: 14px; margin: 22px 0; }
-        .coaching-page .setup-cost strong { color: white; }
+        .coaching-page .setup-summary-card { max-width: 560px; margin: 26px auto 24px; padding: 24px 22px; background: #182034; border: 1px solid #33406a; border-radius: 18px; text-align: left; box-shadow: 0 12px 32px rgba(4,8,20,0.35); }
+        .coaching-page .setup-summary-pill { display: inline-block; padding: 7px 14px; border: 1px solid rgba(122,158,255,0.45); border-radius: 100px; background: rgba(42,95,255,0.18); color: #b9ccff; font-size: 12px; font-weight: 800; letter-spacing: .4px; }
+        .coaching-page .setup-summary-price { margin: 14px 0 4px; color: #fff; font-size: clamp(30px, 7vw, 40px); font-weight: 900; line-height: 1.2; letter-spacing: -.03em; }
+        .coaching-page .setup-summary-price span { margin-left: 5px; color: #91afff; font-size: .55em; font-weight: 800; }
+        .coaching-page .setup-summary-sub { color: #aab7d1; font-size: 13px; line-height: 1.7; }
+        .coaching-page .setup-summary-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 18px; padding-top: 18px; border-top: 1px solid #2c3652; }
+        .coaching-page .setup-summary-grid span { display: flex; gap: 8px; color: #e3e9f5; font-size: 13.5px; font-weight: 700; line-height: 1.5; }
+        .coaching-page .setup-summary-grid span::before { content: '\\2713'; flex-shrink: 0; color: #6e97ff; font-weight: 900; }
         .coaching-page .setup-apply { display: inline-block; background: #2a5fff; color: white; padding: 17px 24px; border-radius: 12px; font-weight: 800; }
         .coaching-page .setup-more { display: block; color: #c7d5ff; margin: 20px 0; text-decoration: underline; text-underline-offset: 5px; }
         .coaching-page .setup-january small { display: block; color: #a7b3ca; font-size: 12px; line-height: 1.8; max-width: 500px; margin: auto; }
@@ -88,6 +94,7 @@ export default function CoachingPage() {
         .coaching-page .setup-result-grid small { display: block; font-size: 12px; color: #6c7585; margin-top: 16px; }
         .coaching-page .setup-result-note { font-size: 12px; color: #687184; line-height: 1.9; margin: 22px 0 30px; }
         @media (max-width: 640px) { .coaching-page .setup-result-grid { grid-template-columns: 1fr; } .coaching-page .setup-january { padding-top: 110px; } }
+        @media (max-width: 520px) { .coaching-page .setup-summary-card { padding: 20px 16px; } .coaching-page .setup-summary-grid { grid-template-columns: 1fr; gap: 8px; } }
         .coaching-page .sec { padding: 80px 24px; }
         .coaching-page .inner { max-width: 680px; margin: 0 auto; }
         .coaching-page .title { font-size: 1.5rem; font-weight: 900; margin-bottom: 16px; line-height: 1.4; }
@@ -140,7 +147,19 @@ export default function CoachingPage() {
             <h1>1월 이지셋업<br /><span>사전 신청 오픈</span></h1>
             <p className="setup-lead">우리 샵을 알리는 콘텐츠부터<br />검색·홈페이지·문의·예약까지 함께 준비하는 8주.</p>
             <div className="setup-slots"><span>1월 초 5명 예정</span><span>1월 중순 5명 예정</span></div>
-            <p className="setup-cost">300만원 + 부가세 30만원 <strong>총 330만원</strong><br />광고비 별도 · 신청 검토 후 개별 연락</p>
+            <div className="setup-summary-card">
+              <span className="setup-summary-pill">8주 집중 세팅 · 6개 영역 올인원</span>
+              <p className="setup-summary-price">300만<span>원</span></p>
+              <p className="setup-summary-sub">부가세 30만 원 별도 · 총 330만 원 (광고비 별도)</p>
+              <div className="setup-summary-grid">
+                <span>전용 홈페이지 제작</span>
+                <span>릴스 3편 기획·편집</span>
+                <span>플레이스·블로그 기자단</span>
+                <span>메타 픽셀·광고 세팅</span>
+                <span>30일 맞춤 콘텐츠</span>
+                <span>블로그라이터 PRO 6개월</span>
+              </div>
+            </div>
             <a className="setup-apply" href="#apply">1월 참여 사전 신청하기 →</a>
             <a className="setup-more" href="#setup-program">어떤 작업을 해주나요? ↓</a>
             <small>10명 우선 접수 예정. 신청만으로 확정되지 않으며, 최종 일정·인원은 진행 여력을 확인한 뒤 안내드립니다.</small>

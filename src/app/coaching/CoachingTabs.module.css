@@ -30,3 +30,44 @@
 :global(.coaching-page) .roles > div { padding: 20px; background: white; border-radius: 12px; }
 :global(.coaching-page) .responsibilities ol { padding-left: 20px; }
 :global(.coaching-page) .responsibilities .scopeNote { font-size: 12px; margin-top: 20px; color: #687489; }
+
+/* 가치 비교 */
+:global(.coaching-page) .blockLabel { color: #2a5fff; font-weight: 800; font-size: 13px; letter-spacing: .2px; margin-bottom: 10px; }
+:global(.coaching-page) .valueCard { margin-bottom: 20px; padding: 30px 26px; background: #fff; border: 1px solid #dfe5f1; border-radius: 18px; }
+:global(.coaching-page) .valueCard h3, :global(.coaching-page) .compareWrap h3 { font-size: clamp(19px, 4.6vw, 23px); font-weight: 900; line-height: 1.5; color: #101421; letter-spacing: -.02em; margin-bottom: 20px; word-break: keep-all; text-wrap: balance; }
+:global(.coaching-page) .valueList { display: flex; flex-direction: column; gap: 0; list-style: none; margin: 0 0 16px; padding: 0; }
+:global(.coaching-page) .valueList li { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; padding: 12px 0; border-bottom: 1px solid #eef1f7; font-size: 14px; color: #4d5667; word-break: keep-all; }
+:global(.coaching-page) .valueList li:first-child { border-top: 1px solid #eef1f7; }
+:global(.coaching-page) .valueList li strong { flex-shrink: 0; color: #101421; font-size: 14.5px; font-weight: 900; white-space: nowrap; }
+:global(.coaching-page) .valueSubtotal { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; margin-top: 14px; padding: 14px 16px; background: #f1f4fb; border-radius: 12px; font-size: 13.5px; color: #3b4559; font-weight: 700; word-break: keep-all; }
+:global(.coaching-page) .valueSubtotal strong { flex-shrink: 0; color: #101421; font-weight: 900; }
+:global(.coaching-page) .valueSubtotal em { font-style: normal; display: block; color: #7a8494; font-size: 11.5px; font-weight: 600; text-align: right; }
+:global(.coaching-page) .valueHighlight { display: flex; justify-content: space-between; align-items: center; gap: 14px; margin-top: 10px; padding: 18px 18px; background: #2a5fff; border-radius: 12px; color: #fff; word-break: keep-all; }
+:global(.coaching-page) .valueHighlight span { font-size: 13.5px; font-weight: 800; line-height: 1.5; }
+:global(.coaching-page) .valueHighlight strong { flex-shrink: 0; font-size: 20px; font-weight: 900; letter-spacing: -.02em; }
+:global(.coaching-page) .valueHighlight em { display: block; font-style: normal; font-size: 11px; font-weight: 600; color: rgba(255,255,255,0.78); text-align: right; }
+
+/* 대행사 vs EAZY SETUP */
+:global(.coaching-page) .compareWrap { margin-bottom: 20px; padding: 30px 26px; background: #f6f8ff; border-radius: 18px; }
+:global(.coaching-page) .compareGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+:global(.coaching-page) .compareCard { padding: 22px 20px; background: #fff; border: 1px solid #e4e9f3; border-radius: 14px; }
+:global(.coaching-page) .compareTag { font-size: 12px; font-weight: 900; letter-spacing: .5px; color: #8a93a5; margin-bottom: 10px; }
+:global(.coaching-page) .compareLead { font-size: 15px; font-weight: 900; line-height: 1.5; color: #101421; margin-bottom: 14px; word-break: keep-all; }
+:global(.coaching-page) .compareCard ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+:global(.coaching-page) .compareCard li { position: relative; padding-left: 16px; font-size: 13px; line-height: 1.6; color: #5b6478; word-break: keep-all; }
+:global(.coaching-page) .compareCard li::before { content: '–'; position: absolute; left: 0; color: #b3bbca; font-weight: 900; }
+:global(.coaching-page) .compareCardEazy { background: #101421; border-color: #2a5fff; border-width: 2px; }
+:global(.coaching-page) .compareCardEazy .compareTag { color: #7fa1ff; }
+:global(.coaching-page) .compareCardEazy .compareLead { color: #fff; }
+:global(.coaching-page) .compareCardEazy li { color: #d3dcee; }
+:global(.coaching-page) .compareCardEazy li::before { content: '\2713'; color: #6e97ff; }
+
+@media (max-width: 640px) {
+  :global(.coaching-page) .valueCard, :global(.coaching-page) .compareWrap { padding: 24px 18px; }
+  :global(.coaching-page) .valueList li { font-size: 13px; }
+  :global(.coaching-page) .valueList li strong { font-size: 13.5px; }
+  :global(.coaching-page) .valueSubtotal, :global(.coaching-page) .valueHighlight { flex-direction: column; align-items: flex-start; gap: 6px; }
+  :global(.coaching-page) .valueSubtotal em, :global(.coaching-page) .valueHighlight em { text-align: left; }
+  :global(.coaching-page) .compareGrid { grid-template-columns: 1fr; }
+}
+

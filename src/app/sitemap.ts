@@ -13,6 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: '/homepage-service', changeFrequency: 'weekly', priority: 0.9 },
     { path: '/blogwriter', changeFrequency: 'weekly', priority: 0.9 },
     { path: '/courses', changeFrequency: 'weekly', priority: 0.9 },
+    { path: '/banfluencer', changeFrequency: 'weekly', priority: 0.9 },
     { path: '/products/meta-ad-class', changeFrequency: 'monthly', priority: 0.8 },
     { path: '/products/reels-class', changeFrequency: 'weekly', priority: 0.95 },
     { path: '/products/pre-consult-guide', changeFrequency: 'monthly', priority: 0.8 },
