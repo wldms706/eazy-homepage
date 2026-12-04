@@ -36,12 +36,12 @@ export default function FirstSetupReviews() {
             </article>
           ))}
           {[
-            { id: '05', before: '10월 546만원', after: '11월 949만원', desc: '매장 전체 월매출 · 11월 확정 금액은 운영자 확인 기준.' },
-            { id: '06', before: '10월 310만원', after: '11월 786만원', desc: '9월 320만원. 별도 10/15~11/13 집계에서는 문의 45명·예약 21명 보고. 월매출과 문의·예약의 집계 기간은 다릅니다.' },
-            { id: '07', before: '10월 497만5천원', after: '11월 609만원', desc: '9월 571만5천원 → 10월 497만5천원 → 11월 609만원. 월별 매장 전체 매출이며 11월 확정 금액은 운영자 확인 기준.' },
+            { id: '05', before: '9월 55만원', after: '11월 949만원', desc: '매장 전체 월매출 · 11월 확정 금액은 운영자 확인 기준.' },
+            { id: '06', before: '9월 320만원', after: '11월 786만원', desc: '별도 10/15~11/13 집계에서는 문의 45명·예약 21명 보고. 월매출과 문의·예약의 집계 기간은 다릅니다.' },
+            { id: '07', before: '9월 571만5천원', after: '11월 609만원', desc: '9월 571만5천원 → 10월 497만5천원 → 11월 609만원. 월별 매장 전체 매출이며 11월 확정 금액은 운영자 확인 기준.' },
           ].map((review) => <article key={review.id} className={styles.card}>
             <p className={styles.tag}>뷰티샵 사례 {review.id} · 익명</p>
-            <h3 className={styles.cardTitle}>11월까지 이어진 매출 변화</h3>
+            <h3 className={styles.cardTitle}>9월에서 11월까지의 매출 변화</h3>
             <div className={styles.sales}><span>{review.before}</span><span className={styles.arrow}>→</span><strong>{review.after}</strong></div>
             <p className={styles.period}>{review.desc}</p>
           </article>)}
