@@ -4,6 +4,18 @@ export default function ResourceSlider() {
   const resourceItems = [
     {
       href: "/resources",
+      image: "/images/claude-cardnews-prompt-cover.jpg",
+      alt: "뷰티샵 전용 클로드 카드뉴스 프롬프트",
+      label: "🆕 클로드 카드뉴스 프롬프트",
+    },
+    {
+      href: "/resources",
+      image: "/images/nail-consent-thumb.jpg",
+      alt: "네일아트 시술동의서",
+      label: "네일아트 동의서",
+    },
+    {
+      href: "/resources",
       image: "/images/consent-form.jpg",
       alt: "반영구 시술동의서",
       label: "반영구 시술동의서",
@@ -121,14 +133,11 @@ export default function ResourceSlider() {
     </a>
   );
 
-  const allCards = [
-    ...resourceItems.map((item, i) => renderImageCard(item, i)),
-    renderTextCard(gptItem, 100),
-    renderTextCard(youtubeItem, 101),
-    // Duplicated for infinite scroll
-    ...resourceItems.map((item, i) => renderImageCard(item, i + 200)),
-    renderTextCard(gptItem, 300),
-    renderTextCard(youtubeItem, 301),
+  // 카드 한 세트 (무한 스크롤을 위해 아래에서 두 번 렌더)
+  const oneSet = (offset: number) => [
+    ...resourceItems.map((item, i) => renderImageCard(item, offset + i)),
+    renderTextCard(gptItem, offset + 100),
+    renderTextCard(youtubeItem, offset + 101),
   ];
 
   return (
@@ -170,17 +179,18 @@ export default function ResourceSlider() {
         </div>
       </div>
       <div style={{ position: "relative", overflow: "hidden" }}>
+        {/* 트랙에는 gap·padding을 주지 않는다 —
+            translateX(-50%)가 정확히 한 세트 폭과 맞아야 이어붙는 지점에서 안 튄다 */}
         <div
           className="resource-slider"
           style={{
             display: "flex",
-            gap: "16px",
             width: "max-content",
             animation: "resourceScroll 20s linear infinite",
-            padding: "0 24px",
           }}
         >
-          {allCards}
+          <div className="resource-set">{oneSet(0)}</div>
+          <div className="resource-set" aria-hidden="true">{oneSet(1000)}</div>
         </div>
         <div
           style={{

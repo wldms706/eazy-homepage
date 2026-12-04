@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import SiteHeader from "@/components/SiteHeader";
 
 export const metadata: Metadata = {
   title: "찐이지 EAZY 소개 - 7년차 뷰티샵 마케팅 전문가 지은",
@@ -120,12 +121,7 @@ export default function AboutPage() {
       `}</style>
 
       <div className="about-page">
-        <header className="header">
-          <div className="header-inner">
-            <a href="/" className="logo">EAZY.</a>
-            <a href="/" className="back-link">&larr; 돌아가기</a>
-          </div>
-        </header>
+        <SiteHeader />
 
         {/* Hero */}
         <section className="hero">

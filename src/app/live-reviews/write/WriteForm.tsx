@@ -1,12 +1,17 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 
-export default function WriteForm() {
+export default function WriteForm({ session }: { session?: { title: string; path: string } }) {
   const router = useRouter();
-  const supabase = createClient();
+  const [supabase] = useState(() => createClient());
+  const [email, setEmail] = useState("");
+  const [submitted, setSubmitted] = useState(false);
+  const [emailStatus, setEmailStatus] = useState<"sent" | "pending">("pending");
+  const [consent, setConsent] = useState(false);
 
   const [checking, setChecking] = useState(true);
   const [userId, setUserId] = useState<string | null>(null);
@@ -14,8 +19,8 @@ export default function WriteForm() {
   const [shop, setShop] = useState("");
   const [rating, setRating] = useState(5);
   const [content, setContent] = useState("");
-  const [photoFile, setPhotoFile] = useState<File | null>(null);
-  const [photoPreview, setPhotoPreview] = useState<string>("");
+  const [reviewType, setReviewType] = useState<'online' | 'offline'>('online');
+  const [industry, setIndustry] = useState<string>("");
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
 
@@ -23,10 +28,12 @@ export default function WriteForm() {
     const init = async () => {
       const { data: { user } } = await supabase.auth.getUser();
       if (!user) {
-        router.replace('/login?next=/live-reviews/write');
+        if (session) { setChecking(false); return; }
+        router.replace(`/login?next=${encodeURIComponent('/live-reviews/write')}`);
         return;
       }
       setUserId(user.id);
+      setEmail(user.email || "");
 
       const { data: profile } = await supabase
         .from('profiles')
@@ -41,23 +48,12 @@ export default function WriteForm() {
       setChecking(false);
     };
     init();
-  }, [router, supabase]);
-
-  const handlePhotoChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const f = e.target.files?.[0];
-    if (!f) return;
-    if (f.size > 5 * 1024 * 1024) {
-      setError('사진은 5MB 이하만 가능해요.');
-      return;
-    }
-    setPhotoFile(f);
-    setPhotoPreview(URL.createObjectURL(f));
-    setError('');
-  };
+  }, [router, supabase, session?.path]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!userId) return;
+    if (session && (!email || !consent)) { setError("자료 발송 이메일과 개인정보 이용 동의를 확인해주세요."); return; }
 
     if (name.trim().length < 2) { setError('성함을 정확히 입력해주세요.'); return; }
     if (content.trim().length < 10) { setError('후기는 최소 10자 이상 작성해주세요.'); return; }
@@ -66,25 +62,18 @@ export default function WriteForm() {
     setError('');
 
     try {
-      let photoUrl: string | null = null;
-
-      // 사진 업로드
-      if (photoFile) {
-        const ext = photoFile.name.split('.').pop()?.toLowerCase() || 'jpg';
-        const filename = `${userId}-${Date.now()}.${ext}`;
-        const { error: uploadError } = await supabase.storage
-          .from('live-review-photos')
-          .upload(filename, photoFile, { upsert: false });
-
-        if (uploadError) throw uploadError;
-
-        const { data: { publicUrl } } = supabase.storage
-          .from('live-review-photos')
-          .getPublicUrl(filename);
-        photoUrl = publicUrl;
+      if (session) {
+        const response = await fetch('/api/live-reviews/vibe-coding', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, shop, rating, content, industry, consent }),
+        });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error || '저장에 실패했어요.');
+        setEmailStatus(result.emailStatus === 'sent' ? 'sent' : 'pending');
+        setSubmitted(true);
+        setSubmitting(false);
+        return;
       }
-
-      // DB 저장
       const { error: insertError } = await supabase
         .from('live_reviews')
         .insert({
@@ -93,7 +82,8 @@ export default function WriteForm() {
           shop_name: shop.trim() || null,
           rating,
           content: content.trim(),
-          photo_url: photoUrl,
+          review_type: reviewType,
+          industry: industry || null,
           status: 'pending',
         });
 
@@ -101,8 +91,14 @@ export default function WriteForm() {
 
       router.push('/live-reviews/thank-you');
     } catch (err) {
-      console.error(err);
-      setError(err instanceof Error ? err.message : '저장에 실패했어요.');
+      console.error('Live review save error:', err);
+      let msg = '저장에 실패했어요.';
+      if (err && typeof err === 'object') {
+        const e = err as { message?: string; details?: string; hint?: string; code?: string };
+        if (e.message) msg = `${e.message}${e.code ? ` (${e.code})` : ''}`;
+        if (e.details) msg += ` · ${e.details}`;
+      }
+      setError(msg);
       setSubmitting(false);
     }
   };
@@ -111,8 +107,99 @@ export default function WriteForm() {
     return <p style={{ textAlign: 'center', padding: '40px 0', color: '#888' }}>확인 중...</p>;
   }
 
+  if (session && !userId) return <div style={{ padding: 24, background: "#F0F4FF", borderRadius: 12, lineHeight: 1.8 }}>
+    <p style={{ marginBottom: 16 }}>후기를 남기고 PDF 자료를 받으시려면 로그인해주세요.</p>
+    <Link href={`/login?next=${encodeURIComponent(session.path + '#write-review')}`} style={{ display: "inline-block", padding: "12px 20px", background: "#2A5FFF", color: "#fff", borderRadius: 8, fontWeight: 700, textDecoration: "none" }}>로그인하고 후기 작성하기</Link>
+  </div>;
+
+  if (submitted) return <div role="status" style={{ padding: 24, background: "#F0F4FF", borderRadius: 12, lineHeight: 1.8 }}><h2 style={{ fontSize: "1.4rem", fontWeight: 800 }}>후기가 제출되었습니다. 감사합니다!</h2><p>{emailStatus === "sent" ? <>PDF 자료를 <strong>{email}</strong>로 발송했습니다.</> : <>후기는 저장되었지만 PDF 이메일 발송 확인이 필요합니다. 잠시 후 아래 버튼으로 다시 시도해주세요.</>}</p><p>받은편지함과 스팸함을 함께 확인해주세요.</p>{emailStatus === "pending" && <button type="button" onClick={() => setSubmitted(false)} style={{ padding: 12, cursor: "pointer" }}>이메일 발송 다시 시도</button>}</div>;
+
   return (
     <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
+      {session && <div style={{ padding: 16, border: "1px solid #D6E0FF", borderRadius: 10, lineHeight: 1.8 }}>
+        <strong>PDF 자료를 받으실 이메일</strong><p style={{ overflowWrap: "anywhere" }}>{email || "가입 계정에 이메일이 없습니다."}</p>
+        <p style={{ fontSize: "0.85rem", color: "#666" }}>로그인한 계정의 이메일로 자료를 보내드립니다. 다른 계정이라면 작성 전에 로그아웃 후 다시 로그인해주세요.</p>
+      </div>}
+      {/* 프라이버시 안내 */}
+      <div style={{
+        display: 'flex', alignItems: 'flex-start', gap: 10,
+        padding: '14px 16px', background: '#F0F4FF',
+        border: '1px solid #D6E0FF', borderRadius: 10,
+        fontSize: '0.88rem', color: '#1a2c66', lineHeight: 1.7,
+      }}>
+        <span style={{ fontSize: '1.1rem', lineHeight: 1.4 }}>🔒</span>
+        <div>
+          <strong style={{ color: '#2A5FFF' }}>이름과 상호명은 블러처리되니 걱정마세요!</strong><br />
+          예) 정지은 → <strong>정**</strong> · 상호명은 흐릿하게 표시돼 알아볼 수 없어요.
+        </div>
+      </div>
+
+      {/* 강의 형태 */}
+      <div>
+        <label style={{ display: 'block', fontSize: '0.9rem', fontWeight: 700, marginBottom: 10 }}>어떤 강의 후기인가요? *</label>
+        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+          {([
+            { value: 'online', label: '🖥️ 온라인 라이브 강의' },
+          ] as const).map((t) => (
+            <button
+              key={t.value}
+              type="button"
+              onClick={() => setReviewType(t.value)}
+              style={{
+                padding: '10px 16px',
+                background: reviewType === t.value ? '#1a1a1a' : '#fff',
+                color: reviewType === t.value ? '#fff' : '#1a1a1a',
+                border: `1px solid ${reviewType === t.value ? '#1a1a1a' : '#EBEBEB'}`,
+                borderRadius: 100,
+                fontSize: '0.88rem',
+                fontWeight: 700,
+                cursor: 'pointer',
+                fontFamily: 'inherit',
+              }}
+            >
+              {t.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* 업종 선택 */}
+      <div>
+        <label style={{ display: 'block', fontSize: '0.9rem', fontWeight: 700, marginBottom: 10 }}>
+          원장님 업종을 선택해주세요
+          <span style={{ fontWeight: 400, color: '#888', fontSize: '0.78rem', marginLeft: 6 }}>(선택)</span>
+        </label>
+        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+          {([
+            { value: 'esthetic', label: '✨ 에스테틱' },
+            { value: 'hair', label: '💇‍♀️ 헤어' },
+            { value: 'nail', label: '💅 네일' },
+            { value: 'waxing', label: '🪒 왁싱' },
+            { value: 'pmu', label: '🖋️ 반영구' },
+            { value: 'eyelash', label: '👁️ 속눈썹' },
+          ] as const).map((t) => (
+            <button
+              key={t.value}
+              type="button"
+              onClick={() => setIndustry(industry === t.value ? '' : t.value)}
+              style={{
+                padding: '8px 14px',
+                background: industry === t.value ? '#2A5FFF' : '#fff',
+                color: industry === t.value ? '#fff' : '#1a1a1a',
+                border: `1px solid ${industry === t.value ? '#2A5FFF' : '#EBEBEB'}`,
+                borderRadius: 100,
+                fontSize: '0.85rem',
+                fontWeight: 700,
+                cursor: 'pointer',
+                fontFamily: 'inherit',
+              }}
+            >
+              {t.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
       {/* 별점 */}
       <div>
         <label style={{ display: 'block', fontSize: '0.9rem', fontWeight: 700, marginBottom: 10 }}>별점 *</label>
@@ -170,7 +257,7 @@ export default function WriteForm() {
         <textarea
           value={content}
           onChange={(e) => setContent(e.target.value)}
-          placeholder="라이브 강의 들으시고 어떤 점이 좋았는지, 어떤 변화가 있었는지 솔직하게 적어주세요. (최소 10자)"
+          placeholder={session ? "홈페이지 만들기가 어떻게 느껴지셨나요? 도움이 된 내용, 직접 해보고 싶은 것, 아쉬웠던 점까지 솔직하게 남겨주세요. (최소 10자)" : "라이브 수업 후기를 솔직하게 남겨주세요. (최소 10자)"}
           required
           minLength={10}
           rows={6}
@@ -179,31 +266,10 @@ export default function WriteForm() {
         <p style={{ fontSize: '0.8rem', color: '#888', textAlign: 'right', marginTop: 4 }}>{content.length}자</p>
       </div>
 
-      {/* 사진 업로드 */}
-      <div>
-        <label style={{ display: 'block', fontSize: '0.9rem', fontWeight: 700, marginBottom: 6 }}>
-          사진 첨부 <span style={{ fontWeight: 400, color: '#888', fontSize: '0.8rem' }}>(선택, 5MB 이하)</span>
-        </label>
-        {photoPreview && (
-          <div style={{ marginBottom: 10 }}>
-            <img src={photoPreview} alt="미리보기" style={{ maxWidth: '100%', borderRadius: 10, border: '1px solid #EBEBEB' }} />
-            <button
-              type="button"
-              onClick={() => { setPhotoFile(null); setPhotoPreview(''); }}
-              style={{ marginTop: 8, fontSize: '0.85rem', color: '#FF4444', background: 'none', border: 'none', cursor: 'pointer', textDecoration: 'underline' }}
-            >
-              사진 제거
-            </button>
-          </div>
-        )}
-        <input
-          type="file"
-          accept="image/*"
-          onChange={handlePhotoChange}
-          style={{ fontSize: '0.85rem' }}
-        />
-      </div>
-
+      {session && <label style={{ display: "flex", gap: 10, alignItems: "flex-start", fontSize: "0.85rem", lineHeight: 1.7 }}>
+        <input type="checkbox" required checked={consent} onChange={e => setConsent(e.target.checked)} style={{ marginTop: 5 }} />
+        <span>PDF 자료 이메일 발송을 위해 가입 계정의 성함과 이메일을 이용하는 데 동의합니다. 이메일은 공개되지 않으며 광고 발송에 사용하지 않습니다.</span>
+      </label>}
       {error && (
         <div style={{ padding: '12px 16px', background: '#FFF5F5', border: '1px solid #FFE0E0', borderRadius: 8, fontSize: '0.9rem', color: '#FF4444' }}>
           {error}
@@ -211,7 +277,7 @@ export default function WriteForm() {
       )}
 
       <div style={{ background: '#F0F4FF', borderRadius: 10, padding: '14px 16px', fontSize: '0.85rem', color: '#444', lineHeight: 1.7 }}>
-        📌 후기는 <strong>관리자 승인 후</strong> 공개되며, 작성 직후 <strong style={{ color: '#2A5FFF' }}>무료 자료 영상</strong>을 받으실 수 있어요!
+        {session ? '후기는 관리자 승인 후 공개됩니다. 후기 제출 후 가입 이메일로 PDF 자료가 자동 발송됩니다.' : <>후기는 <strong>관리자 승인 후</strong> 공개되며, 작성 직후 무료 자료를 받으실 수 있어요!</>}
       </div>
 
       <button

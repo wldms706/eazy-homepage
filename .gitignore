@@ -3,3 +3,11 @@ node_modules
 .env*.local
 .vercel
 *.log
+
+# Local caches and generated files
+.node_modules_offloaded/
+.DS_Store
+*.tsbuildinfo
+
+# Internal customer review notes
+docs/setup-january-results-review-*.md

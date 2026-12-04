@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import ColumnsIframe from "./ColumnsIframe";
+import SiteHeader from "@/components/SiteHeader";
 
 export const metadata: Metadata = {
   title: "인사이트 칼럼 | EAZY",
@@ -84,19 +86,7 @@ export default function ColumnsPage() {
       `}</style>
 
       <div className="columns-page">
-        <header className="header">
-          <div className="header-inner">
-            <a href="/" className="logo">EAZY.</a>
-            <nav className="nav">
-              <a href="/#services">서비스</a>
-              <a href="/#reviews">후기</a>
-              <a href="/resources">무료자료</a>
-              <a href="/columns" style={{ color: 'var(--text)', fontWeight: 700 }}>인사이트 칼럼</a>
-              <a href="/about">소개</a>
-            </nav>
-            <a href="http://pf.kakao.com/_yCZQn" target="_blank" rel="noopener noreferrer" className="header-cta">무료 상담</a>
-          </div>
-        </header>
+        <SiteHeader />
 
         <div className="page-hero">
           <p className="tag">Insight Column</p>
@@ -105,7 +95,7 @@ export default function ColumnsPage() {
         </div>
 
         <div className="notion-wrap">
-          <iframe src="https://resisted-avatar-6bf.notion.site/ebd//85bd7e34f7a147c9842ba87b69fc7418" allowFullScreen style={{ overflow: 'hidden' }}></iframe>
+          <ColumnsIframe />
         </div>
 
         <footer className="footer">

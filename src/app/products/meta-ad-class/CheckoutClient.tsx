@@ -1,14 +1,17 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import { useRouter } from 'next/navigation';
 import { loadTossPayments } from '@tosspayments/tosspayments-sdk';
+import { createClient } from '@/lib/supabase/client';
 
 const clientKey = process.env.NEXT_PUBLIC_TOSS_CLIENT_KEY || '';
 const PRODUCT_ID = 'meta-ad-class';
 const PRODUCT_NAME = '뷰티샵 메타광고 가이드';
-const PRICE = 9900;
+const PRICE = 33000;
 
 export default function CheckoutClient() {
+  const router = useRouter();
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [email, setEmail] = useState('');
@@ -16,10 +19,21 @@ export default function CheckoutClient() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
+  const [checkingAuth, setCheckingAuth] = useState(true);
+  const [userId, setUserId] = useState<string | null>(null);
+
   useEffect(() => {
     if (!clientKey) {
       setError('결제 시스템 설정이 완료되지 않았습니다.');
     }
+    const supabase = createClient();
+    supabase.auth.getUser().then(({ data: { user } }) => {
+      if (user) {
+        setUserId(user.id);
+        if (user.email) setEmail(user.email);
+      }
+      setCheckingAuth(false);
+    });
   }, []);
 
   const validate = () => {
@@ -27,11 +41,17 @@ export default function CheckoutClient() {
     const phoneClean = phone.replace(/-/g, '');
     if (!/^01[0-9]{8,9}$/.test(phoneClean)) return '휴대폰 번호 11자리를 입력해주세요.';
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return '이메일 주소를 정확히 입력해주세요.';
-    if (!agree) return '구매 조건 및 결제 진행에 동의해주세요.';
+    if (!agree) return '환불 불가 조건에 동의해주세요.';
     return '';
   };
 
   const handlePayment = async () => {
+    // 로그인 필수 — 구매 강의를 계정에 연결해야 함
+    if (!userId) {
+      router.push('/login?next=/products/meta-ad-class');
+      return;
+    }
+
     const v = validate();
     if (v) {
       setError(v);
@@ -47,7 +67,7 @@ export default function CheckoutClient() {
       const orderId = `ORDER_${PRODUCT_ID}_${Date.now()}`;
 
       // 주문 정보를 sessionStorage에 임시 저장 (success 페이지에서 사용)
-      sessionStorage.setItem('order_buyer', JSON.stringify({ name, phone: phoneClean, email, productId: PRODUCT_ID, productName: PRODUCT_NAME, amount: PRICE }));
+      sessionStorage.setItem('order_buyer', JSON.stringify({ name, phone: phoneClean, email, userId, productId: PRODUCT_ID, productName: PRODUCT_NAME, amount: PRICE }));
 
       const payment = tossPayments.payment({ customerKey: `customer_${phoneClean}` });
 
@@ -135,13 +155,13 @@ export default function CheckoutClient() {
       </div>
 
       {/* 동의 */}
-      <div style={{ marginBottom: 16, padding: 14, background: '#FAFAFA', borderRadius: 10 }}>
+      <div style={{ marginBottom: 16, padding: 14, background: '#FFF5F5', border: '1px solid #FFD0D0', borderRadius: 10 }}>
         <label style={{ display: 'flex', alignItems: 'flex-start', gap: 8, fontSize: '0.85rem', cursor: 'pointer' }}>
-          <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} style={{ marginTop: 2, accentColor: '#2A5FFF' }} />
+          <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} style={{ marginTop: 2, accentColor: '#B91C1C' }} />
           <span>
-            <strong>구매 조건 및 결제 진행에 동의합니다</strong>
+            <strong style={{ color: '#B91C1C' }}>결제와 동시에 환불이 불가함을 확인했습니다</strong>
             <br />
-            <span style={{ color: '#666', fontSize: '0.8rem' }}>영상 시청 시 환불이 불가하며, 미시청 시 3일 이내 환불 가능합니다.</span>
+            <span style={{ color: '#666', fontSize: '0.8rem' }}>디지털 자료 특성상 결제 즉시 영상이 제공되며, 이후 환불·취소가 일체 불가능합니다.</span>
           </span>
         </label>
       </div>
@@ -154,25 +174,27 @@ export default function CheckoutClient() {
 
       <button
         onClick={handlePayment}
-        disabled={loading}
+        disabled={loading || checkingAuth}
         style={{
           width: '100%',
           padding: '16px',
-          background: loading ? '#ccc' : '#2A5FFF',
+          background: loading || checkingAuth ? '#ccc' : '#2A5FFF',
           color: '#fff',
           border: 'none',
           borderRadius: 12,
           fontSize: '1rem',
           fontWeight: 800,
-          cursor: loading ? 'not-allowed' : 'pointer',
+          cursor: loading || checkingAuth ? 'not-allowed' : 'pointer',
           transition: 'background 0.2s',
         }}
       >
-        {loading ? '결제창 여는 중...' : `${PRICE.toLocaleString()}원 결제하기`}
+        {checkingAuth ? '확인 중...' : loading ? '결제창 여는 중...' : !userId ? '로그인하고 결제하기' : `${PRICE.toLocaleString()}원 결제하기`}
       </button>
 
       <p style={{ marginTop: 12, fontSize: '0.75rem', color: '#888', textAlign: 'center', lineHeight: 1.6 }}>
-        결제 시스템: 토스페이먼츠 (안전한 결제)
+        {!checkingAuth && !userId
+          ? '구매한 강의를 언제든 다시 보려면 로그인이 필요해요.'
+          : '결제 시스템: 토스페이먼츠 (안전한 결제)'}
       </p>
     </div>
   );

@@ -60,7 +60,7 @@ export default function MetaAdGuideForm() {
         <h2 className="video-title">메타광고 계정 만들기</h2>
         <iframe
           className="video-frame"
-          src="https://drive.google.com/file/d/1i9GkYtq3maB0zdyFk4279WM9UIWAhgMj/preview"
+          src="https://iframe.mediadelivery.net/embed/678577/48021796-a5fb-49c0-871d-bf653671b5b2"
           allow="autoplay"
           allowFullScreen
         ></iframe>

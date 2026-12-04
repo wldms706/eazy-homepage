@@ -48,15 +48,40 @@ export default function AuthButton() {
 
   if (user) {
     return (
-      <button onClick={handleLogout} style={baseStyle}>
-        로그아웃
-      </button>
+      <div className="auth-button-row" style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+        <Link href="/my-courses" style={baseStyle}>
+          내 강의실
+        </Link>
+        <Link href="/community" style={baseStyle}>
+          학습 게시판
+        </Link>
+        <button onClick={handleLogout} style={baseStyle}>
+          로그아웃
+        </button>
+      </div>
     );
   }
 
   return (
-    <Link href="/login" style={baseStyle}>
-      로그인
+    <Link
+      href="/login"
+      className="auth-button-row"
+      style={{
+        fontSize: '0.85rem',
+        fontWeight: 800,
+        color: '#fff',
+        background: '#2A5FFF',
+        border: 'none',
+        borderRadius: '8px',
+        padding: '9px 18px',
+        cursor: 'pointer',
+        textDecoration: 'none',
+        fontFamily: 'inherit',
+        whiteSpace: 'nowrap' as const,
+        boxShadow: '0 4px 12px rgba(42,95,255,0.35)',
+      }}
+    >
+      로그인 / 가입
     </Link>
   );
 }

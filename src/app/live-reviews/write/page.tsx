@@ -5,6 +5,8 @@ export const metadata = {
   title: "후기 작성 | EAZY",
 };
 
+export const dynamic = 'force-dynamic';
+
 export default function WriteReviewPage() {
   return (
     <div style={{ background: '#fff', minHeight: '100vh' }}>
@@ -19,8 +21,7 @@ export default function WriteReviewPage() {
         <p style={{ fontSize: '0.8rem', fontWeight: 700, color: '#2A5FFF', letterSpacing: '2px', textTransform: 'uppercase', marginBottom: 12 }}>Live Review</p>
         <h1 style={{ fontSize: '1.8rem', fontWeight: 900, marginBottom: 8 }}>라이브 후기 작성</h1>
         <p style={{ fontSize: '0.95rem', color: '#666', lineHeight: 1.8, marginBottom: 24 }}>
-          솔직한 후기 한 줄이면 충분해요.<br />
-          작성 완료 시 <strong style={{ color: '#2A5FFF' }}>무료 자료 영상</strong>을 받으실 수 있어요!
+          솔직한 후기 한 줄이면 충분해요.
         </p>
 
         <WriteForm />

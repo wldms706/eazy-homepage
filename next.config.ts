@@ -43,6 +43,13 @@ const nextConfig: NextConfig = {
         destination: "/guides/blog",
         permanent: true,
       },
+      // EAZY SETUP 결제 경로 일원화 — 구 페이지(옵션 없음) → 신 페이지(촬영 출장비 옵션 포함)
+      // permanent: false(307). 되돌릴 일이 있을 수 있어 브라우저에 영구 캐시되지 않게 둔다.
+      {
+        source: "/products/silhang-making",
+        destination: "/products/eazy-setup",
+        permanent: false,
+      },
     ];
   },
 };

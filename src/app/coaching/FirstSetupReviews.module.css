@@ -1,0 +1,30 @@
+:global(.coaching-page) .section { background: #f5f7fc; color: #18223c; padding: 88px 24px; scroll-margin-top: 80px; }
+:global(.coaching-page) .inner { max-width: 1080px; margin: 0 auto; }
+:global(.coaching-page) .eyebrow { color: #2a5fff; font-size: 13px; font-weight: 800; letter-spacing: 1.5px; margin-bottom: 16px; text-align: center; }
+:global(.coaching-page) .heading { font-size: clamp(28px, 4.5vw, 42px); line-height: 1.4; font-weight: 900; letter-spacing: -1px; text-align: center; }
+:global(.coaching-page) .heading span { color: #2a5fff; }
+:global(.coaching-page) .intro { color: #667085; font-size: 16px; line-height: 1.9; margin: 20px 0 40px; text-align: center; }
+:global(.coaching-page) .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-items: start; }
+:global(.coaching-page) .card { background: #fff; border: 1px solid #e3e8f2; border-radius: 20px; padding: 30px; min-width: 0; }
+:global(.coaching-page) .tag { display: inline-block; color: #3456bc; background: #edf2ff; border-radius: 6px; padding: 5px 10px; font-size: 12px; font-weight: 700; }
+:global(.coaching-page) .cardTitle { font-size: 21px; font-weight: 800; line-height: 1.6; margin: 20px 0; }
+:global(.coaching-page) .sales { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+:global(.coaching-page) .sales > span { font-size: 19px; color: #667085; }
+:global(.coaching-page) .sales .arrow { color: #9ba5b6; }
+:global(.coaching-page) .sales strong { font-size: clamp(25px, 3vw, 32px); color: #2a5fff; font-weight: 900; letter-spacing: -.8px; }
+:global(.coaching-page) .period { font-size: 12px; color: #667085; margin-top: 8px; }
+:global(.coaching-page) .quote { border-left: 3px solid #dbe4ff; padding-left: 16px; margin: 24px 0; font-size: 16px; line-height: 1.9; color: #39445a; }
+:global(.coaching-page) .proofs { border-top: 1px solid #e7ebf3; padding-top: 18px; }
+:global(.coaching-page) .proofLabel { color: #667085; font-size: 12px; font-weight: 700; margin-bottom: 12px; }
+:global(.coaching-page) .proofLink { display: block; border: 1px solid #e8ebf1; border-radius: 7px; overflow: hidden; margin-top: 10px; }
+:global(.coaching-page) .proofLink img { display: block; width: 100%; height: auto; }
+:global(.coaching-page) .proofLink:focus-visible { outline: 3px solid #2a5fff; outline-offset: 3px; }
+:global(.coaching-page) .enlarge { font-size: 11px; color: #667085; margin-top: 10px; }
+:global(.coaching-page) .note { color: #667085; font-size: 12px; line-height: 1.9; margin-top: 28px; text-align: center; }
+@media (max-width: 700px) { :global(.coaching-page) .section { padding: 60px 20px; } :global(.coaching-page) .grid { grid-template-columns: 1fr; } :global(.coaching-page) .card { padding: 24px 20px; } :global(.coaching-page) .cardTitle { font-size: 20px; } :global(.coaching-page) .intro { font-size: 14px; } }
+:global(.coaching-page) .otherIndustry { margin-top: 40px; padding-top: 32px; border-top: 1px solid #dce3ef; }
+
+:global(.coaching-page) .headspaProof { margin: 24px 0 0; }
+:global(.coaching-page) .messageCrop { position: relative; width: 100%; aspect-ratio: 486 / 474; overflow: hidden; border-radius: 14px; background: #b8cddd; }
+:global(.coaching-page) .messageCrop img { position: absolute; width: 149.383%; max-width: none; height: auto; left: -20.165%; top: -14.768%; }
+:global(.coaching-page) .headspaProof figcaption { font-size: 12px; line-height: 1.9; color: #667085; margin-top: 14px; }

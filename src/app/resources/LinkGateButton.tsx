@@ -1,7 +1,11 @@
 "use client";
 
-import { useState, useCallback } from "react";
+import { useState, useCallback, useEffect } from "react";
+import { createPortal } from "react-dom";
 import { createClient } from "@/lib/supabase/client";
+import KakaoChannelButton from "@/components/KakaoChannelButton";
+import InAppBrowserGuide from "@/components/InAppBrowserGuide";
+import { isInAppBrowser } from "@/lib/in-app-browser";
 
 const GOOGLE_SHEET_URL =
   "https://script.google.com/macros/s/AKfycbxKTOhXCvygeHrxo-x3QNgE3Zv5kFJcWw7yYue_qbh4kAgATMIhG_J5Yx_B9He0PtKp/exec";
@@ -14,7 +18,7 @@ interface LinkGateButtonProps {
   resourceLabel: string;
 }
 
-type Status = "idle" | "checking" | "loginRequired" | "profileRequired" | "ready" | "redirecting";
+type Status = "idle" | "inAppBlocked" | "checking" | "loginRequired" | "profileRequired" | "kakaoPrompt" | "redirecting";
 
 export function LinkGateButton({ url, label, buttonText, buttonStyle, resourceLabel }: LinkGateButtonProps) {
   const [isOpen, setIsOpen] = useState(false);
@@ -25,13 +29,35 @@ export function LinkGateButton({ url, label, buttonText, buttonStyle, resourceLa
   const [error, setError] = useState("");
   const [socialLoading, setSocialLoading] = useState(false);
   const [userId, setUserId] = useState<string | null>(null);
+  const [portalTarget, setPortalTarget] = useState<HTMLElement | null>(null);
 
   const supabase = createClient();
+
+  // 모달은 카드 밖(.res-page 최상위)에 렌더 — 카드 hover transform에 갇히는 문제 차단
+  useEffect(() => {
+    setPortalTarget((document.querySelector(".res-page") as HTMLElement) ?? document.body);
+  }, []);
 
   const closeModal = useCallback(() => {
     setIsOpen(false);
     setError("");
   }, []);
+
+  // 모달 열리면 배경 스크롤 잠금 — 스크롤바 폭 보정으로 화면 안 밀리게(깜빡임 방지)
+  useEffect(() => {
+    if (!isOpen) return;
+    const scrollbarW = window.innerWidth - document.documentElement.clientWidth;
+    const prevOverflow = document.body.style.overflow;
+    const prevPad = document.body.style.paddingRight;
+    document.body.style.overflow = "hidden";
+    document.body.classList.add("modal-open"); // 카드 hover transform 차단 (모달 갇힘·깜빡임 방지)
+    if (scrollbarW > 0) document.body.style.paddingRight = `${scrollbarW}px`;
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      document.body.style.paddingRight = prevPad;
+      document.body.classList.remove("modal-open");
+    };
+  }, [isOpen]);
 
   const logToSheet = useCallback(
     async (logLabel: string) => {
@@ -55,45 +81,63 @@ export function LinkGateButton({ url, label, buttonText, buttonStyle, resourceLa
 
   const openModal = async (e: React.MouseEvent) => {
     e.preventDefault();
+    setError("");
+
+    // 인앱 브라우저 (인스타·페이스북·카카오 등) — OAuth 로그인이 막힘
+    if (isInAppBrowser()) {
+      setStatus("inAppBlocked");
+      setIsOpen(true);
+      return;
+    }
+
     setIsOpen(true);
     setStatus("checking");
 
-    // 팝업 차단 회피: 클릭 직후 빈 창 미리 열어두기
-    const newWindow = window.open("about:blank", "_blank");
+    try {
+      // getSession()은 세션 없어도 에러 안 던짐 — 신규 방문자에게 안전
+      const { data: { session } } = await supabase.auth.getSession();
+      const user = session?.user ?? null;
 
-    const { data: { user } } = await supabase.auth.getUser();
+      if (!user) {
+        setStatus("loginRequired");
+        return;
+      }
 
-    if (!user) {
-      if (newWindow) newWindow.close();
+      setUserId(user.id);
+
+      const { data: profile } = await supabase
+        .from("profiles")
+        .select("name, business_name, shop_phone")
+        .eq("id", user.id)
+        .maybeSingle();
+
+      if (!profile || !profile.name || !profile.business_name || !profile.shop_phone) {
+        setName(profile?.name || "");
+        setShop(profile?.business_name || "");
+        setPhone(profile?.shop_phone || "");
+        setStatus("profileRequired");
+        return;
+      }
+
+      // 정보 있음 → 카톡 채널 권유 → 이동
+      setName(profile.name);
+      setShop(profile.business_name);
+      setPhone(profile.shop_phone);
+      setStatus("kakaoPrompt");
+    } catch (err) {
+      // 진짜 예상치 못한 에러만 여기로 — 로그인 화면으로 안내
+      console.error("LinkGateButton openModal error:", err);
       setStatus("loginRequired");
-      return;
     }
+  };
 
-    setUserId(user.id);
-
-    const { data: profile } = await supabase
-      .from("profiles")
-      .select("name, business_name, shop_phone")
-      .eq("id", user.id)
-      .single();
-
-    if (!profile || !profile.name || !profile.business_name || !profile.shop_phone) {
-      if (newWindow) newWindow.close();
-      setName(profile?.name || "");
-      setShop(profile?.business_name || "");
-      setPhone(profile?.shop_phone || "");
-      setStatus("profileRequired");
-      return;
-    }
-
-    // 정보 있음 → 미리 연 창에 URL 설정
-    setName(profile.name);
-    setShop(profile.business_name);
-    setPhone(profile.shop_phone);
+  const proceedRedirect = () => {
+    // 사용자 클릭 이벤트 내에서 즉시 새 창 열기 (팝업 차단 회피)
+    window.open(url, "_blank", "noopener,noreferrer");
     setStatus("redirecting");
-    if (newWindow) newWindow.location.href = url;
-    await logToSheet(`${resourceLabel} (회원: ${profile.name})`);
-    setTimeout(() => closeModal(), 1000);
+    const buyerName = name.trim() || "회원";
+    // fire-and-forget 로그
+    logToSheet(`${resourceLabel} (${buyerName})`);
   };
 
   const handleLogin = async (provider: "kakao" | "google") => {
@@ -132,11 +176,7 @@ export function LinkGateButton({ url, label, buttonText, buttonStyle, resourceLa
       return;
     }
 
-    // 팝업 차단 회피: 폼 제출 즉시 빈 창 열어두기
-    const newWindow = window.open("about:blank", "_blank");
-
     setError("");
-    setStatus("redirecting");
 
     try {
       await supabase.from("profiles").upsert({
@@ -149,24 +189,27 @@ export function LinkGateButton({ url, label, buttonText, buttonStyle, resourceLa
       console.error(err);
     }
 
-    if (newWindow) newWindow.location.href = url;
-    await logToSheet(`${resourceLabel} (신규 가입)`);
-    setTimeout(() => closeModal(), 1200);
+    // 카톡 채널 권유 → 이동
+    setStatus("kakaoPrompt");
   };
 
   return (
     <>
-      <button onClick={openModal} className="resource-btn" style={{ ...buttonStyle, border: "none", cursor: "pointer", fontFamily: "inherit" }}>
+      <button type="button" onClick={openModal} className="resource-btn" style={{ ...buttonStyle, border: "none", cursor: "pointer", fontFamily: "inherit" }}>
         {buttonText}
       </button>
 
-      {isOpen && (
+      {isOpen && portalTarget && createPortal(
         <div
           className="modal-overlay active"
           onClick={(e) => { if (e.target === e.currentTarget) closeModal(); }}
         >
           <div className="modal">
-            <button className="modal-close" onClick={closeModal}>&times;</button>
+            <button type="button" className="modal-close" onClick={closeModal}>&times;</button>
+
+            {status === "inAppBlocked" && (
+              <InAppBrowserGuide onClose={closeModal} />
+            )}
 
             {status === "checking" && (
               <div style={{ padding: 20, textAlign: "center" }}>
@@ -199,20 +242,68 @@ export function LinkGateButton({ url, label, buttonText, buttonStyle, resourceLa
                   <input type="tel" placeholder="연락처 (01012345678)" required pattern="[0-9\-]{11,13}" minLength={11} value={phone} onChange={(e) => setPhone(e.target.value)} />
                   <input type="text" placeholder="샵 상호명" required minLength={2} value={shop} onChange={(e) => setShop(e.target.value)} />
                   {error && <p style={{ fontSize: "0.85rem", color: "#FF4444", marginTop: 4 }}>{error}</p>}
-                  <button type="submit" className="modal-submit">저장하고 이용하기</button>
+                  <button type="submit" className="modal-submit">저장하고 자료 보러 가기</button>
                 </form>
                 <p className="modal-note">입력하신 정보는 자료 발송 및 안내 외 다른 용도로 사용되지 않습니다.</p>
               </>
             )}
 
+            {status === "kakaoPrompt" && (
+              <div style={{ padding: "8px 4px", textAlign: "center" }}>
+                <div style={{ fontSize: 38, marginBottom: 6 }}>💛</div>
+                <h3 style={{ fontSize: "1.1rem", fontWeight: 900, marginBottom: 6 }}>
+                  잠깐만요! 카톡 채널 친구신가요?
+                </h3>
+                <p style={{ fontSize: "0.88rem", color: "#666", lineHeight: 1.7, marginBottom: 18 }}>
+                  매주 새 자료·런칭 정보를 카톡으로 받아보세요.<br />
+                  매장 운영 고민 <strong style={{ color: "#1a1a1a" }}>1:1 문의</strong>도 환영해요!
+                </p>
+
+                <KakaoChannelButton size="lg" fullWidth label="카카오톡 채널 친구 추가" />
+
+                <button
+                  type="button"
+                  onClick={proceedRedirect}
+                  style={{
+                    marginTop: 14, width: "100%",
+                    padding: "12px", background: "#1a1a1a",
+                    color: "#fff", border: "none", borderRadius: 12,
+                    fontSize: "0.92rem", fontWeight: 700,
+                    cursor: "pointer", fontFamily: "inherit",
+                  }}
+                >
+                  ▶ {label}로 이동하기
+                </button>
+
+                <p style={{ fontSize: "0.75rem", color: "#aaa", marginTop: 10, lineHeight: 1.6 }}>
+                  친구 추가는 선택이에요. 어떤 버튼을 누르셔도 자료는 받으실 수 있어요.
+                </p>
+              </div>
+            )}
+
             {status === "redirecting" && (
-              <div style={{ padding: 20, textAlign: "center" }}>
-                <p style={{ fontSize: "1rem", fontWeight: 700, marginBottom: 4 }}>새 창으로 이동합니다!</p>
-                <p style={{ fontSize: "0.85rem", color: "#888" }}>{label}</p>
+              <div style={{ padding: "12px 4px", textAlign: "center" }}>
+                <div style={{ fontSize: 38, marginBottom: 8 }}>✅</div>
+                <p style={{ fontSize: "1.05rem", fontWeight: 800, marginBottom: 4 }}>새 창으로 이동했어요!</p>
+                <p style={{ fontSize: "0.82rem", color: "#888", marginBottom: 18 }}>{label}</p>
+                <button
+                  type="button"
+                  onClick={closeModal}
+                  style={{
+                    background: "#1a1a1a", color: "#fff",
+                    border: "none", borderRadius: 10,
+                    padding: "10px 22px",
+                    fontSize: "0.88rem", fontWeight: 700,
+                    cursor: "pointer", fontFamily: "inherit",
+                  }}
+                >
+                  확인
+                </button>
               </div>
             )}
           </div>
-        </div>
+        </div>,
+        portalTarget
       )}
     </>
   );

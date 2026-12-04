@@ -1,0 +1,32 @@
+
+:global(.coaching-page) .content { max-width: 760px; margin: 0 auto; padding: 0 24px; }
+:global(.coaching-page) .program h2, :global(.coaching-page) .program h3 { text-wrap: balance; }
+:global(.coaching-page) .intro { font-size: 1rem; color: #626975; line-height: 1.85; max-width: 640px; margin: 20px auto 0; word-break: keep-all; }
+:global(.coaching-page) .intro > span { display: block; }
+:global(.coaching-page) .intro .flow { display: block; margin: 12px 0 8px; color: #343c4c; font-size: clamp(14px, 3.9vw, 17px); }
+:global(.coaching-page) .cardTitle { font-size: 1.15rem; font-weight: 800; color: #1a1a1a; line-height: 1.55; letter-spacing: -0.025em; }
+:global(.coaching-page) .cardTitle span { display: inline-block; }
+:global(.coaching-page) .cardTitle span + span { margin-left: 0.25em; }
+:global(.coaching-page) .cardDesc { font-size: 0.92rem; color: #666; line-height: 1.85; margin-bottom: 18px; word-break: keep-all; text-wrap: pretty; }
+:global(.coaching-page) .item { word-break: keep-all; overflow-wrap: anywhere; text-wrap: pretty; }
+@media (max-width: 640px) {
+  :global(.coaching-page) .program { padding: 56px 20px; }
+  :global(.coaching-page) .content { padding: 0; }
+  :global(.coaching-page) .program .card { padding: 26px 20px !important; }
+  :global(.coaching-page) .cardTitle span { display: block; }
+  :global(.coaching-page) .cardTitle span + span { margin-left: 0; }
+  :global(.coaching-page) .program h2, :global(.coaching-page) .program h3 { font-size: clamp(20px, 5.5vw, 24px); }
+  :global(.coaching-page) .intro { font-size: 15px; }
+}
+
+:global(.coaching-page) .responsibilities { margin-bottom: 40px; border: 1px solid #dfe5f1; border-radius: 18px; padding: 28px 24px; background: #f6f8ff; }
+:global(.coaching-page) .responsibilities .sectionLabel { color: #2a5fff; font-weight: 800; font-size: 13px; margin-bottom: 12px; }
+:global(.coaching-page) .responsibilities h3 { font-size: 24px; font-weight: 900; line-height: 1.5; margin-bottom: 16px; }
+:global(.coaching-page) .responsibilities p, .responsibilities dd, .responsibilities li { font-size: 14px; line-height: 1.9; color: #505b6e; word-break: keep-all; }
+:global(.coaching-page) .responsibilities dl { margin: 24px 0; }
+:global(.coaching-page) .responsibilities dl > div { padding: 16px 0; border-top: 1px solid #dce2ee; }
+:global(.coaching-page) .responsibilities dt, .responsibilities h4 { font-size: 16px; font-weight: 800; color: #1a263b; margin-bottom: 8px; }
+:global(.coaching-page) .roles { display: grid; gap: 18px; margin-bottom: 24px; }
+:global(.coaching-page) .roles > div { padding: 20px; background: white; border-radius: 12px; }
+:global(.coaching-page) .responsibilities ol { padding-left: 20px; }
+:global(.coaching-page) .responsibilities .scopeNote { font-size: 12px; margin-top: 20px; color: #687489; }

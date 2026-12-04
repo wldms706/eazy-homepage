@@ -1,0 +1,24 @@
+:global(.coaching-page) .section { background: #fff; color: #181b23; padding: 88px 24px; word-break: keep-all; overflow-wrap: anywhere; }
+:global(.coaching-page) .inner { max-width: 900px; margin: 0 auto; }
+:global(.coaching-page) .title { color: #e53935; font-size: clamp(32px, 6vw, 48px); line-height: 1.35; font-weight: 900; letter-spacing: -1.2px; text-align: center; margin-bottom: 40px; }
+:global(.coaching-page) .gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 20px; align-items: start; }
+:global(.coaching-page) .proof { min-width: 0; margin: 0; }
+:global(.coaching-page) .proof figcaption { font-size: 15px; font-weight: 800; line-height: 1.6; margin-bottom: 12px; }
+:global(.coaching-page) .proof a { display: block; border-radius: 14px; overflow: hidden; }
+:global(.coaching-page) .proof a:focus-visible { outline: 3px solid #2a5fff; outline-offset: 4px; }
+:global(.coaching-page) .proof img { display: block; width: 100%; height: auto; }
+:global(.coaching-page) .story { max-width: 640px; margin: 60px auto 0; text-align: center; font-size: 20px; line-height: 1.9; color: #4c5260; }
+:global(.coaching-page) .story p + p { margin-top: 28px; }
+:global(.coaching-page) .story span, :global(.coaching-page) .closing span, :global(.coaching-page) .closing p strong { display: block; }
+:global(.coaching-page) .story strong { color: #181b23; font-weight: 900; }
+:global(.coaching-page) .closing { margin-top: 48px; padding-top: 40px; border-top: 1px solid #e6e8ed; text-align: center; }
+:global(.coaching-page) .closing h3 { font-size: clamp(21px, 4vw, 30px); line-height: 1.6; font-weight: 900; letter-spacing: -.6px; }
+:global(.coaching-page) .closing p { margin-top: 28px; font-size: 18px; line-height: 1.9; }
+:global(.coaching-page) .closing p strong { font-size: 22px; font-weight: 900; }
+@media(max-width: 640px) {
+  :global(.coaching-page) .section { padding: 60px 20px; }
+  :global(.coaching-page) .gallery { grid-template-columns: 1fr; gap: 28px; max-width: 440px; margin: 0 auto; }
+  :global(.coaching-page) .story { margin-top: 44px; font-size: 16px; }
+  :global(.coaching-page) .closing p { font-size: 16px; }
+  :global(.coaching-page) .closing p strong { font-size: 20px; }
+}

@@ -1,0 +1,14 @@
+.seminarMain {
+  padding: 120px 24px 80px;
+}
+.seminarPanel {
+  padding: 32px 28px;
+}
+@media (max-width: 600px) {
+  .seminarMain {
+    padding: 112px 8px 48px;
+  }
+  .seminarPanel {
+    padding: 28px 8px 24px;
+  }
+}

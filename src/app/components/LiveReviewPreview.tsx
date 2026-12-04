@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { getIndustryLabel } from "@/lib/industry";
 
 type Review = {
   id: number;
@@ -7,13 +8,14 @@ type Review = {
   shop_name: string | null;
   rating: number;
   content: string;
+  review_type?: 'online' | 'offline';
+  industry?: string | null;
 };
 
 function maskName(name: string | null): string {
   if (!name) return '익명';
   if (name.length <= 1) return name;
-  if (name.length === 2) return name[0] + 'O';
-  return name[0] + 'O'.repeat(name.length - 2) + name[name.length - 1];
+  return name[0] + '*'.repeat(name.length - 1);
 }
 
 export const revalidate = 120;
@@ -23,8 +25,10 @@ export default async function LiveReviewPreview() {
 
   const { data, count } = await admin
     .from('live_reviews')
-    .select('id, user_name, shop_name, rating, content', { count: 'exact' })
+    .select('id, user_name, shop_name, rating, content, review_type, industry', { count: 'exact' })
     .eq('status', 'approved')
+    // 실전 클래스 후기(consulting)는 제외 — 상품 페이지 전용
+    .in('review_type', ['online', 'offline'])
     .order('created_at', { ascending: false })
     .limit(3);
 
@@ -48,7 +52,7 @@ export default async function LiveReviewPreview() {
             <div style={{ fontSize: '2.5rem', marginBottom: 12 }}>✍️</div>
             <h3 style={{ fontSize: '1.1rem', fontWeight: 800, marginBottom: 6 }}>첫 번째 후기의 주인공이 되어보세요</h3>
             <p style={{ fontSize: '0.9rem', color: '#666', marginBottom: 20 }}>
-              라이브 강의 후기 남기시면 무료 자료 영상 드려요.
+              라이브 강의 후기 남기시면 무료 자료 드려요.
             </p>
             <Link href="/live-reviews" style={{
               display: 'inline-block',
@@ -75,10 +79,36 @@ export default async function LiveReviewPreview() {
                   gap: 10,
                   boxShadow: '0 2px 12px rgba(0,0,0,0.04)',
                 }}>
-                  <div style={{ fontSize: '1rem', display: 'flex', gap: 2 }}>
-                    {[1, 2, 3, 4, 5].map((n) => (
-                      <span key={n} style={{ color: n <= r.rating ? '#FFD700' : '#E0E0E0' }}>★</span>
-                    ))}
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 6, flexWrap: 'wrap' }}>
+                    <div style={{ fontSize: '1rem', display: 'flex', gap: 2 }}>
+                      {[1, 2, 3, 4, 5].map((n) => (
+                        <span key={n} style={{ color: n <= r.rating ? '#FFD700' : '#E0E0E0' }}>★</span>
+                      ))}
+                    </div>
+                    <div style={{ display: 'flex', gap: 4, flexWrap: 'wrap', justifyContent: 'flex-end' }}>
+                      {(() => {
+                        const ind = getIndustryLabel(r.industry);
+                        if (!ind) return null;
+                        return (
+                          <span style={{
+                            fontSize: '0.68rem', fontWeight: 800, padding: '3px 8px', borderRadius: 100,
+                            background: ind.bg, color: ind.color, whiteSpace: 'nowrap',
+                          }}>
+                            {ind.emoji} {ind.label}
+                          </span>
+                        );
+                      })()}
+                      <span
+                        style={{
+                          fontSize: '0.68rem', fontWeight: 800, padding: '3px 8px', borderRadius: 100,
+                          background: r.review_type === 'offline' ? '#FFF1E5' : '#E8F0FF',
+                          color: r.review_type === 'offline' ? '#C0571A' : '#2A5FFF',
+                          whiteSpace: 'nowrap',
+                        }}
+                      >
+                        {r.review_type === 'offline' ? '🎁 7/1 무료강의' : '🖥️ 온라인'}
+                      </span>
+                    </div>
                   </div>
                   <p style={{
                     fontSize: '0.92rem',
@@ -90,9 +120,25 @@ export default async function LiveReviewPreview() {
                     overflow: 'hidden',
                     wordBreak: 'keep-all',
                   }}>{r.content}</p>
-                  <div style={{ fontSize: '0.82rem', color: '#666', paddingTop: 8, borderTop: '1px solid #F0F0F0' }}>
-                    <strong style={{ color: '#1a1a1a' }}>{maskName(r.user_name)}</strong>
-                    {r.shop_name && <span> · {r.shop_name}</span>}
+                  <div style={{ paddingTop: 10, borderTop: '1px solid #F0F0F0', display: 'flex', alignItems: 'center', gap: 10 }}>
+                    <div style={{
+                      width: 30, height: 30, borderRadius: '50%',
+                      background: 'linear-gradient(135deg, #2A5FFF 0%, #5B82FF 100%)',
+                      color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center',
+                      fontWeight: 900, fontSize: '0.85rem', flexShrink: 0,
+                    }}>
+                      {(r.user_name?.[0]) || '?'}
+                    </div>
+                    <div style={{ minWidth: 0, flex: 1 }}>
+                      <p style={{ fontSize: '0.9rem', fontWeight: 800, color: '#1a1a1a', lineHeight: 1.3 }}>
+                        {maskName(r.user_name)} <span style={{ color: '#999', fontWeight: 600, fontSize: '0.78rem' }}>원장님</span>
+                      </p>
+                      {r.shop_name && (
+                        <p style={{ fontSize: '0.72rem', color: '#666' }}>
+                          <span style={{ filter: 'blur(4px)', userSelect: 'none', display: 'inline-block', verticalAlign: 'middle' }}>{r.shop_name}</span>
+                        </p>
+                      )}
+                    </div>
                   </div>
                 </div>
               ))}

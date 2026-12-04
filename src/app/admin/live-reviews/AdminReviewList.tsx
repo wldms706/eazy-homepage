@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { getIndustryLabel } from "@/lib/industry";
 
 type Review = {
   id: number;
@@ -12,6 +13,8 @@ type Review = {
   content: string;
   photo_url: string | null;
   status: string;
+  review_type?: 'online' | 'offline' | 'consulting';
+  industry?: string | null;
   created_at: string;
 };
 
@@ -24,9 +27,16 @@ const STATUS_LABEL: Record<string, { label: string; color: string }> = {
 export default function AdminReviewList({ reviews }: { reviews: Review[] }) {
   const router = useRouter();
   const [filter, setFilter] = useState<'all' | 'pending' | 'approved' | 'rejected'>('pending');
+  const [kind, setKind] = useState<'all' | 'live' | 'consulting'>('all');
   const [busyId, setBusyId] = useState<number | null>(null);
 
-  const filtered = reviews.filter((r) => filter === 'all' || r.status === filter);
+  // 후기 종류 — 라이브(online·offline)와 실전 클래스(consulting)를 나눠 본다
+  const matchKind = (r: Review) =>
+    kind === 'all' ? true
+    : kind === 'consulting' ? r.review_type === 'consulting'
+    : r.review_type !== 'consulting';
+
+  const filtered = reviews.filter((r) => (filter === 'all' || r.status === filter) && matchKind(r));
 
   const updateStatus = async (id: number, status: 'approved' | 'rejected') => {
     setBusyId(id);
@@ -59,8 +69,43 @@ export default function AdminReviewList({ reviews }: { reviews: Review[] }) {
     }
   };
 
+  const KIND_LABEL: Record<'all' | 'live' | 'consulting', string> = {
+    all: '전체',
+    live: '라이브 후기',
+    consulting: '1:1 클래스 후기',
+  };
+  const kindCount = (k: 'all' | 'live' | 'consulting') =>
+    reviews.filter((r) =>
+      k === 'all' ? true
+      : k === 'consulting' ? r.review_type === 'consulting'
+      : r.review_type !== 'consulting'
+    ).length;
+
   return (
     <>
+      {/* 후기 종류 */}
+      <div style={{ display: 'flex', gap: 8, marginBottom: 12, flexWrap: 'wrap' }}>
+        {(['all', 'live', 'consulting'] as const).map((k) => (
+          <button
+            key={k}
+            onClick={() => setKind(k)}
+            style={{
+              padding: '9px 18px',
+              background: kind === k ? '#2A5FFF' : '#fff',
+              color: kind === k ? '#fff' : '#444',
+              border: `1px solid ${kind === k ? '#2A5FFF' : '#EBEBEB'}`,
+              borderRadius: '100px',
+              fontSize: '0.88rem',
+              fontWeight: 800,
+              cursor: 'pointer',
+              fontFamily: 'inherit',
+            }}
+          >
+            {KIND_LABEL[k]} ({kindCount(k)})
+          </button>
+        ))}
+      </div>
+
       <div style={{ display: 'flex', gap: 8, marginBottom: 20, flexWrap: 'wrap' }}>
         {(['pending', 'approved', 'rejected', 'all'] as const).map((f) => (
           <button
@@ -78,7 +123,7 @@ export default function AdminReviewList({ reviews }: { reviews: Review[] }) {
               fontFamily: 'inherit',
             }}
           >
-            {f === 'all' ? '전체' : STATUS_LABEL[f].label} ({reviews.filter((r) => f === 'all' || r.status === f).length})
+            {f === 'all' ? '전체' : STATUS_LABEL[f].label} ({reviews.filter((r) => (f === 'all' || r.status === f) && matchKind(r)).length})
           </button>
         ))}
       </div>
@@ -101,6 +146,27 @@ export default function AdminReviewList({ reviews }: { reviews: Review[] }) {
                     borderRadius: '100px',
                     marginRight: 8,
                   }}>{STATUS_LABEL[r.status].label}</span>
+                  <span style={{
+                    display: 'inline-block',
+                    fontSize: '0.72rem',
+                    fontWeight: 700,
+                    padding: '3px 9px',
+                    borderRadius: '100px',
+                    marginRight: 6,
+                    background: r.review_type === 'offline' ? '#FFF1E5' : '#E8F0FF',
+                    color: r.review_type === 'offline' ? '#C0571A' : '#2A5FFF',
+                  }}>{r.review_type === 'offline' ? '🎁 7/1 무료강의' : '🖥️ 온라인'}</span>
+                  {(() => {
+                    const ind = getIndustryLabel(r.industry);
+                    if (!ind) return null;
+                    return (
+                      <span style={{
+                        display: 'inline-block', fontSize: '0.72rem', fontWeight: 700,
+                        padding: '3px 9px', borderRadius: 100, marginRight: 8,
+                        background: ind.bg, color: ind.color,
+                      }}>{ind.emoji} {ind.label}</span>
+                    );
+                  })()}
                   <strong style={{ fontSize: '0.95rem' }}>{r.user_name || '익명'}</strong>
                   {r.shop_name && <span style={{ color: '#666', marginLeft: 6, fontSize: '0.85rem' }}>· {r.shop_name}</span>}
                 </div>

@@ -3,9 +3,15 @@ import Link from 'next/link';
 import CheckoutClient from './CheckoutClient';
 
 export const metadata: Metadata = {
-  title: '뷰티샵 메타광고 가이드 강의 | 9,900원',
-  description: '뷰티샵 원장님을 위한 메타광고 계정 만들기·세팅 가이드 영상 강의. 9,900원에 평생 소장.',
+  title: '뷰티샵 메타광고 가이드 강의 | 33,000원',
+  description: '뷰티샵 원장님을 위한 메타광고 계정 만들기·세팅 가이드 영상 강의. 크몽에서 대행 시 5만원 받는 내용을 33,000원(부가세 포함)에 평생 소장.',
   alternates: { canonical: 'https://www.jjeen-eazy.com/products/meta-ad-class' },
+  openGraph: {
+    title: '뷰티샵 메타광고 가이드 강의 | 33,000원',
+    description: '메타 광고, 인스타 말고 페북에서 — 계정 세팅부터 첫 광고 집행까지',
+    images: ['https://www.jjeen-eazy.com/thumbnails/meta-ad-class.png'],
+    type: 'website',
+  },
 };
 
 export default function MetaAdClassPage() {
@@ -34,17 +40,30 @@ export default function MetaAdClassPage() {
       {/* Product info */}
       <section style={{ padding: '60px 24px', background: '#FAFAFA' }}>
         <div style={{ maxWidth: 720, margin: '0 auto' }}>
-          {/* 강의 썸네일 */}
-          <div style={{ background: '#111', borderRadius: 16, padding: 60, textAlign: 'center', marginBottom: 32 }}>
-            <span style={{ fontSize: '2.5rem', fontWeight: 900, color: '#fff', letterSpacing: '-1px' }}>META ADS</span>
-            <p style={{ marginTop: 12, fontSize: '0.9rem', color: 'rgba(255,255,255,0.5)' }}>영상 강의</p>
+          {/* 강의 커버 */}
+          <div style={{ background: '#111', borderRadius: 16, overflow: 'hidden', marginBottom: 32 }}>
+            <img
+              src="/thumbnails/meta-ad-class.png"
+              alt="메타 광고, 인스타 말고 페북에서 · 뷰티샵 메타광고 가이드"
+              style={{ width: '100%', height: 'auto', display: 'block' }}
+            />
           </div>
 
           {/* 가격 */}
           <div style={{ background: '#fff', border: '1px solid #EBEBEB', borderRadius: 16, padding: 24, marginBottom: 24 }}>
             <p style={{ fontSize: '0.85rem', color: '#888', marginBottom: 4 }}>가격</p>
-            <p style={{ fontSize: '2rem', fontWeight: 900, color: '#1a1a1a' }}>9,900<span style={{ fontSize: '1rem', fontWeight: 600 }}>원</span></p>
+            <div style={{ display: 'flex', alignItems: 'baseline', gap: 10, flexWrap: 'wrap', marginBottom: 6 }}>
+              <span style={{ fontSize: '1rem', textDecoration: 'line-through', color: '#aaa', fontWeight: 600 }}>
+                크몽 대행가 50,000원
+              </span>
+              <span style={{ fontSize: '2rem', fontWeight: 900, color: '#1a1a1a' }}>
+                33,000<span style={{ fontSize: '1rem', fontWeight: 600 }}>원</span>
+              </span>
+            </div>
             <p style={{ fontSize: '0.85rem', color: '#888', marginTop: 4 }}>1회 결제 · 평생 소장 · 무제한 시청</p>
+            <div style={{ marginTop: 12, background: '#FFF8E1', border: '1px solid #FFE0A3', borderRadius: 10, padding: '10px 12px', fontSize: '0.85rem', color: '#7A5B00', lineHeight: 1.6 }}>
+              💡 <strong>크몽에서 대행 시 5만원</strong> 받는 동일 내용을 직접 따라할 수 있게 정리했어요.
+            </div>
           </div>
 
           {/* 강의 정보 */}
@@ -79,11 +98,12 @@ export default function MetaAdClassPage() {
           </ul>
 
           {/* 환불 안내 */}
-          <div style={{ background: '#F0F4FF', border: '1px solid #C8D6FF', borderRadius: 12, padding: 20, marginBottom: 32 }}>
-            <p style={{ fontSize: '0.9rem', fontWeight: 700, color: '#1a1a1a', marginBottom: 8 }}>📌 환불 안내</p>
+          <div style={{ background: '#FFF5F5', border: '1px solid #FFD0D0', borderRadius: 12, padding: 20, marginBottom: 32 }}>
+            <p style={{ fontSize: '0.9rem', fontWeight: 800, color: '#B91C1C', marginBottom: 8 }}>⚠️ 환불 불가 안내</p>
             <ul style={{ paddingLeft: 18, fontSize: '0.85rem', color: '#444', lineHeight: 1.8, margin: 0 }}>
-              <li>결제 후 <strong>3일 이내, 영상 미시청 시</strong> 100% 환불</li>
-              <li>영상 시청 후에는 환불이 불가합니다</li>
+              <li><strong style={{ color: '#B91C1C' }}>결제와 동시에 영상이 즉시 제공</strong>되므로 환불이 불가합니다</li>
+              <li>디지털 콘텐츠 특성상 한 번 결제하시면 취소·환불이 일체 불가능합니다</li>
+              <li>결제 전 상품 내용을 충분히 확인하시고 신중히 결정해주세요</li>
               <li>자세한 내용은 <Link href="/refund-policy" style={{ color: '#2A5FFF', textDecoration: 'underline' }}>환불 규정</Link>을 확인해주세요</li>
             </ul>
           </div>
@@ -100,7 +120,7 @@ export default function MetaAdClassPage() {
           <p>상호명: 찐이지 뷰티샵 비지니스 컨설팅 | 대표자명: 정지은</p>
           <p>사업자등록번호: 542-02-03878 | 통신판매업: 제 2025-서울종로-1362 호</p>
           <p>주소: 충청남도 천안시 동남구 풍세면 풍세산단로 290, 104동 504호</p>
-          <p>전화번호: 010-3757-3918 | 이메일: wldms706@naver.com</p>
+          <p>전화번호: 010-3757-3918 | 이메일: wldms706@gmail.com</p>
           <p style={{ marginTop: 12 }}>
             <Link href="/refund-policy" style={{ color: 'rgba(255,255,255,0.7)', textDecoration: 'underline' }}>환불 규정</Link>
             <span style={{ margin: '0 8px' }}>|</span>

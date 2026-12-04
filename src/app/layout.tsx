@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Noto_Sans_KR } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
+import KakaoFloatingButton from "@/components/KakaoFloatingButton";
+import NoCopyGuard from "@/components/NoCopyGuard";
 
 const notoSansKR = Noto_Sans_KR({
   subsets: ["latin"],
@@ -99,7 +101,13 @@ export default function RootLayout({
         </noscript>
       </head>
       <body>
+        {/* 드래그·복사·우클릭 방지 (사이트 전체) */}
+        <NoCopyGuard />
+
         {children}
+
+        {/* 카카오 채널 친구 추가 floating 버튼 (전 페이지 공통) */}
+        <KakaoFloatingButton />
 
         {/* Meta Pixel Code */}
         <Script id="meta-pixel" strategy="afterInteractive">

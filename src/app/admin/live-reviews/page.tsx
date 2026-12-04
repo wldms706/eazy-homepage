@@ -22,7 +22,7 @@ export default async function AdminReviewsPage() {
   const admin = createAdminClient();
   const { data: reviews } = await admin
     .from('live_reviews')
-    .select('id, user_id, user_name, shop_name, rating, content, photo_url, status, created_at')
+    .select('id, user_id, user_name, shop_name, rating, content, photo_url, status, review_type, industry, created_at')
     .order('created_at', { ascending: false });
 
   return (
