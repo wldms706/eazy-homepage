@@ -8,6 +8,9 @@ const reviews = [
   { id: "04", before: "110만원", after: "580만원", period: "9월 → 10월 전체 매출", title: "고객이 한눈에 확인할 수 있도록", quote: "가장 도움이 됐던 부분은 기존에 부족했던 온라인 홍보 채널을 정리하고, 샵을 알릴 수 있는 기반을 마련했다는 점인 것 같아요!", salesHeight: 192, goodHeight: 184 },
 ];
 
+// Largest reported revenue increase first; keep stable case IDs for proof images.
+const caseOrder = ["05", "01", "04", "06", "03", "02", "07"];
+
 export default function FirstSetupReviews() {
   return (
     <section id="setup-results" className={styles.section} aria-labelledby="first-reviews-title">
@@ -16,7 +19,7 @@ export default function FirstSetupReviews() {
         <h2 id="first-reviews-title" className={styles.heading}>샵의 변화,<br /><span>매출과 후기를 한곳에서 확인하세요.</span></h2>
         <p className={styles.intro}>참여 원장님들의 매장 전체 매출과 실제 후기입니다. 각 사례의 집계 기간을 함께 확인해 주세요.</p>
         <div className={styles.grid}>
-          {reviews.map((review) => (
+          {[...reviews.map((review) => (
             <article key={review.id} className={styles.card}>
               <p className={styles.tag}>뷰티샵 사례 {review.id} · 익명</p>
               <h3 className={styles.cardTitle}>{review.title}</h3>
@@ -34,8 +37,8 @@ export default function FirstSetupReviews() {
                 <p className={styles.enlarge}>캡처를 누르면 크게 볼 수 있습니다 ↗</p>
               </div>
             </article>
-          ))}
-          {[
+          )),
+          ...[
             { id: '05', before: '9월 55만원', after: '11월 949만원', desc: '매장 전체 월매출 · 11월 확정 금액은 운영자 확인 기준.' },
             { id: '06', before: '9월 320만원', after: '11월 786만원', desc: '별도 10/15~11/13 집계에서는 문의 45명·예약 21명 보고. 월매출과 문의·예약의 집계 기간은 다릅니다.' },
             { id: '07', before: '9월 571만5천원', after: '11월 609만원', desc: '9월 571만5천원 → 10월 497만5천원 → 11월 609만원. 월별 매장 전체 매출이며 11월 확정 금액은 운영자 확인 기준.' },
@@ -44,7 +47,7 @@ export default function FirstSetupReviews() {
             <h3 className={styles.cardTitle}>9월에서 11월까지의 매출 변화</h3>
             <div className={styles.sales}><span>{review.before}</span><span className={styles.arrow}>→</span><strong>{review.after}</strong></div>
             <p className={styles.period}>{review.desc}</p>
-          </article>)}
+          </article>)].sort((a, b) => caseOrder.indexOf(String(a.key)) - caseOrder.indexOf(String(b.key)))}
         </div>
         <div className={styles.otherIndustry}>
           <p className={styles.eyebrow}>다른 업종의 변화 · 헤드스파</p>
