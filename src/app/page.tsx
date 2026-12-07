@@ -65,7 +65,7 @@ export default function Home() {
             <a href="/live-reviews">후기</a>
             <a href="/about">소개</a>
           </nav>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+          <div className="header-actions" style={{ display: 'flex', alignItems: 'center', gap: '10px', flexShrink: 0 }}>
             <AuthButton />
             <a
               href="http://pf.kakao.com/_yCZQn"
