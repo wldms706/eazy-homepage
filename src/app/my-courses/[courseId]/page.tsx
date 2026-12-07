@@ -48,6 +48,12 @@ export default async function CourseDetailPage({
     notFound();
   }
 
+  const materials = product.materials?.map(m =>
+    courseId === 'reels-class' && process.env.OPENAI_API_KEY && process.env.REELS_SCRIPT_INSTRUCTIONS && m.url.includes('g-699ae58f7f8081919bbaad42e513eb19')
+      ? { ...m, title: '릴스 대본 만들기', url: '/my-courses/reels-class/script', description: '강의실에서 고객 고민부터 후킹 3개와 촬영용 대본까지 만들기' }
+      : m
+  );
+
   const isAdmin = isAdminUserId(user.id);
 
   // 구매 확인
@@ -212,18 +218,18 @@ export default async function CourseDetailPage({
               })()}
 
               {/* 강의 교재·자료 */}
-              {product.materials && product.materials.length > 0 && (
+              {materials && materials.length > 0 && (
                 <div style={{ borderTop: "1px solid #EBEBEB", background: "#FAFAFA" }}>
                   <div style={{ padding: "14px 20px 8px" }}>
                     <p style={{ fontSize: "0.72rem", fontWeight: 800, color: "#666", letterSpacing: "1.5px", textTransform: "uppercase" }}>
-                      📎 강의 교재 · 자료 · 총 {product.materials.length}개
+                      📎 강의 교재 · 자료 · 총 {materials.length}개
                     </p>
                     <p style={{ fontSize: "0.78rem", color: "#888", marginTop: 4 }}>
                       PDF 다운로드 또는 외부 링크로 이동
                     </p>
                   </div>
                   <div style={{ background: "#fff" }}>
-                    {product.materials.map((m, i) => (
+                    {materials.map((m, i) => (
                       <a
                         key={i}
                         href={m.url}
@@ -317,9 +323,9 @@ export default async function CourseDetailPage({
                 videoUrl={product.videoUrl}
               />
               {/* 낱장 자료 — 문서 상품도 전체 페이지를 볼 수 있게 */}
-              {product.materials && product.materials.length > 0 && (
+              {materials && materials.length > 0 && (
                 <MaterialsList
-                  materials={product.materials}
+                  materials={materials}
                   label="📑 전체 페이지"
                   sub="눌러서 크게 보고 저장하실 수 있어요"
                 />
