@@ -8,7 +8,7 @@ async function reserve(prefix: string, max: number) {
     const path = `${prefix}/${i}.txt`;
     const { error } = await storage.upload(path, '', { upsert: false, contentType: 'text/plain' });
     if (!error) return path;
-    if (!['409', '400'].includes(String(error.statusCode)) || !/already exists|duplicate/i.test(error.message)) throw new Error('USAGE_UNAVAILABLE');
+    if (!/already exists|duplicate/i.test(error.message)) throw new Error('USAGE_UNAVAILABLE');
   }
   return null;
 }
