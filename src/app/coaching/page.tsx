@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import WaitlistForm from "./WaitlistForm";
+import FebruaryCountdown from "./FebruaryCountdown";
 import CoachingTabs from "./CoachingTabs";
 import LiveReplay from "./LiveReplay";
 import SetupStory from "./SetupStory";
@@ -143,10 +143,11 @@ export default function CoachingPage() {
 
         <section className="setup-january">
           <div className="inner">
-            <p className="setup-kicker">2027 JANUARY · EAZY SETUP</p>
-            <h1>1월 이지셋업<br /><span>사전 신청 오픈</span></h1>
+            <p className="setup-kicker">2027 FEBRUARY · EAZY SETUP</p>
+            <h1>2월 이지셋업<br /><span>사전 신청 대기</span></h1>
             <p className="setup-lead">우리 샵을 알리는 콘텐츠부터<br />검색·홈페이지·문의·예약까지 함께 준비하는 8주.</p>
-            <div className="setup-slots"><span>1월 초 5명 예정</span><span>1월 중순 5명 예정</span></div>
+            <div className="setup-slots"><span>2027년 2월 참여 예정</span><span>1월 10일 오전 10시 사전 신청 오픈</span></div>
+            <FebruaryCountdown />
             <div className="setup-summary-card">
               <span className="setup-summary-pill">8주 집중 세팅 · 6개 영역 올인원</span>
               <p className="setup-summary-price">300만<span>원</span></p>
@@ -160,9 +161,9 @@ export default function CoachingPage() {
                 <span>블로그라이터 PRO 6개월</span>
               </div>
             </div>
-            <a className="setup-apply" href="#apply">1월 참여 사전 신청하기 →</a>
+            <a className="setup-apply" href="#apply">사전 신청 오픈 일정 확인 →</a>
             <a className="setup-more" href="#setup-program">어떤 작업을 해주나요? ↓</a>
-            <small>10명 우선 접수 예정. 신청만으로 확정되지 않으며, 최종 일정·인원은 진행 여력을 확인한 뒤 안내드립니다.</small>
+            <small>현재는 신청 대기 기간입니다. 1월 10일 오전 10시(한국 시간)에 사전 신청이 시작됩니다.</small>
           </div>
         </section>
         <FirstSetupReviews />
@@ -191,24 +192,17 @@ export default function CoachingPage() {
 
         <section id="apply" className="sec" style={{ background: '#F4F7FF', scrollMarginTop: 76 }}>
           <div className="inner">
-            <span className="badge" style={{ background: '#2A5FFF', color: '#fff' }}>2027년 1월 · 10명 우선 접수</span>
-            <h2 className="title" style={{ fontSize: 'clamp(1.7rem, 6vw, 2.3rem)' }}>1월 이지셋업<br />사전 신청 오픈</h2>
-            <p style={{ color: '#555', marginBottom: 24 }}>참여 의사와 희망 시기를 먼저 알려주세요.<br />신청 내용을 검토한 뒤 개별 연락드립니다.</p>
-            <div className="info-grid">
-              <div className="info-card" style={{ background: '#fff' }}><div className="l">1월 초 시작 예정</div><div className="v">5명</div></div>
-              <div className="info-card" style={{ background: '#fff' }}><div className="l">1월 중순 시작 예정</div><div className="v">5명</div></div>
-            </div>
+            <span className="badge" style={{ background: '#2A5FFF', color: '#fff' }}>2027년 2월 참여 · 사전 신청 대기</span>
+            <h2 className="title" style={{ fontSize: 'clamp(1.7rem, 6vw, 2.3rem)' }}>2월 이지셋업<br />1월 10일 사전 신청 오픈</h2>
+            <p style={{ color: '#555', marginBottom: 24 }}>2027년 1월 10일 오전 10시(한국 시간)에 사전 신청을 시작합니다.<br />현재는 신청 대기 기간입니다.</p>
+            <FebruaryCountdown />
             <div style={{ background: '#111', color: '#fff', padding: '24px', borderRadius: 16, marginBottom: 24 }}>
               <p style={{ fontSize: '1.5rem', fontWeight: 900 }}>참여 비용 300만원</p>
               <p style={{ marginTop: 8 }}>부가세 30만원 별도 · 총 330만원</p>
               <p style={{ color: '#BCC8E5', marginTop: 8 }}>광고비는 별도입니다.</p>
             </div>
             <p style={{ fontWeight: 800, marginBottom: 12 }}>사전 신청 → 검토 및 개별 연락 → 결제 후 최종 확정</p>
-            <p style={{ fontSize: '0.9rem', color: '#555', marginBottom: 28 }}>사전 신청만으로 참여가 확정되지는 않습니다. 12월 참여 원장님들의 진행 상황과 제작·응대 여력을 확인한 뒤 최종 인원과 일정을 확정합니다.</p>
-            <div style={{ background: '#fff', borderRadius: 16, padding: '24px 16px', overflow: 'hidden' }}>
-              <WaitlistForm />
-            </div>
-            <p style={{ fontSize: '0.9rem', textAlign: 'center', marginTop: 20 }}><a href="https://tally.so/r/7Xx0PZ" target="_blank" rel="noopener noreferrer" style={{ color: '#2A5FFF', textDecoration: 'underline' }}>신청폼이 보이지 않으면 새 창에서 작성하기</a></p>
+            <p style={{ fontSize: '0.9rem', color: '#555', marginBottom: 28 }}>사전 신청만으로 참여가 확정되지는 않습니다. 최종 인원과 진행 일정은 검토 후 개별 안내드립니다.</p>
           </div>
         </section>
       </div>

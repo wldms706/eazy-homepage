@@ -287,7 +287,7 @@ export default function Home() {
                       color: "var(--accent)",
                     }}
                   >
-                    2027년 1월 사전 신청 · 10명 우선 접수
+                    2월 참여 대기 · 1월 10일 사전 신청 오픈
                   </span>
                 </div>
                 <p style={{ fontSize: "0.78rem", color: "#666", lineHeight: 1.7, marginBottom: 16, wordBreak: "keep-all" }}>

@@ -62,7 +62,7 @@ export default function CoachingTabs() {
       <div className={styles.content}>
         {/* 헤드라인 */}
         <div style={{ textAlign: "center", marginBottom: "40px" }}>
-          <span className="badge" style={{ background: "#FF4444", color: "#fff" }}>1월 사전 신청 · 8주 프로젝트 · 초·중순 각 5명 예정</span>
+          <span className="badge" style={{ background: "#FF4444", color: "#fff" }}>2월 참여 대기 · 8주 프로젝트 · 1월 10일 사전 신청 오픈</span>
           <h3 className="title" style={{ marginTop: "12px" }}>
             원장님이 혼자 해야 했던 것들,<br />
             <span style={{ color: "var(--accent)" }}>내 샵에 맞춰 한 번에.</span>
@@ -182,7 +182,7 @@ export default function CoachingTabs() {
 
         {/* 런칭 특가 — 강조 */}
         <div className="price-card" style={{ padding: "36px 24px", marginBottom: "20px" }}>
-          <p style={{ fontSize: "0.85rem", color: "rgba(255,255,255,0.6)", marginBottom: "10px", letterSpacing: "1px" }}>2027년 1월 사전 신청</p>
+          <p style={{ fontSize: "0.85rem", color: "rgba(255,255,255,0.6)", marginBottom: "10px", letterSpacing: "1px" }}>2027년 2월 참여 · 1월 10일 사전 신청 오픈</p>
           <p style={{ color: "#ff8888", fontSize: "1rem", fontWeight: 800, marginBottom: "14px", wordBreak: "keep-all" }}>신청 검토 후 개별 연락 · 결제 후 최종 확정</p>
           <p className="price-num" style={{ fontSize: "2.6rem" }}>300만원</p>
           <p className="price-sub" style={{ marginTop: "10px", lineHeight: 1.8 }}>
