@@ -195,7 +195,7 @@ export default function CoachingPage() {
             <span className="badge" style={{ background: '#2A5FFF', color: '#fff' }}>2027년 2월 참여 · 사전 신청 대기</span>
             <h2 className="title" style={{ fontSize: 'clamp(1.7rem, 6vw, 2.3rem)' }}>2월 이지셋업<br />1월 10일 사전 신청 오픈</h2>
             <p style={{ color: '#555', marginBottom: 24 }}>2027년 1월 10일 오전 10시(한국 시간)에 사전 신청을 시작합니다.<br />현재는 신청 대기 기간입니다.</p>
-            <FebruaryCountdown />
+            <FebruaryCountdown showForm />
             <div style={{ background: '#111', color: '#fff', padding: '24px', borderRadius: 16, marginBottom: 24 }}>
               <p style={{ fontSize: '1.5rem', fontWeight: 900 }}>참여 비용 300만원</p>
               <p style={{ marginTop: 8 }}>부가세 30만원 별도 · 총 330만원</p>

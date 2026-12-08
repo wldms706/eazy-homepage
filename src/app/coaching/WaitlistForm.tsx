@@ -9,7 +9,7 @@ const SCRIPT_SRC = "https://tally.so/widgets/embed.js";
 
 export const WAITLIST_PAGE_URL = "https://tally.so/r/7Xx0PZ";
 
-export default function WaitlistForm() {
+export default function WaitlistForm({ formId = "7Xx0PZ", title = "2027년 1월 이지셋업 사전 신청서" }: { formId?: string; title?: string }) {
   useEffect(() => {
     if (document.querySelector(`script[src="${SCRIPT_SRC}"]`)) return;
     const script = document.createElement("script");
@@ -20,8 +20,8 @@ export default function WaitlistForm() {
 
   return (
     <iframe
-      src={EMBED_SRC}
-      title="2027년 1월 이지셋업 사전 신청서"
+      src={formId === "7Xx0PZ" ? EMBED_SRC : `https://tally.so/embed/${formId}?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1`}
+      title={title}
       width="100%"
       height="1900"
       style={{
