@@ -59,6 +59,18 @@ export type Product = {
 };
 
 export const PRODUCTS: Record<string, Product> = {
+  'vibe-coding-20261126-private': {
+    id: 'vibe-coding-20261126-private',
+    name: '바이브코딩으로 홈페이지 만들기 · 라이브 다시보기',
+    price: 0,
+    description: '개별 초청 계정 전용 다시보기',
+    type: 'video',
+    videoUrl: 'https://player.mediadelivery.net/embed/678577/f62a61ee-2251-46f5-8e3f-581de3316881?autoplay=false&loop=false&muted=false&preload=true&responsive=true',
+    videoLabel: '바이브코딩 홈페이지 만들기 라이브',
+    thumbnail: '/thumbnails/homepage-basic.svg',
+    forSale: false,
+  },
+
   'homepage-reels-package': {
     id: 'homepage-reels-package',
     name: '홈페이지 + 릴스 3편 제작 패키지',
