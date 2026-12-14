@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import MaterialLinks from "../vibe-coding-20261126/MaterialLinks";
 import { createClient } from "@/lib/supabase/client";
 
 export default function WriteForm({ session }: { session?: { title: string; path: string } }) {
@@ -112,7 +113,7 @@ export default function WriteForm({ session }: { session?: { title: string; path
     <Link href={`/login?next=${encodeURIComponent(session.path + '#write-review')}`} style={{ display: "inline-block", padding: "12px 20px", background: "#2A5FFF", color: "#fff", borderRadius: 8, fontWeight: 700, textDecoration: "none" }}>로그인하고 후기 작성하기</Link>
   </div>;
 
-  if (submitted) return <div role="status" style={{ padding: 24, background: "#F0F4FF", borderRadius: 12, lineHeight: 1.8 }}><h2 style={{ fontSize: "1.4rem", fontWeight: 800 }}>후기가 제출되었습니다. 감사합니다!</h2><p>{emailStatus === "sent" ? <>PDF 자료를 <strong>{email}</strong>로 발송했습니다.</> : <>후기는 저장되었지만 PDF 이메일 발송 확인이 필요합니다. 잠시 후 아래 버튼으로 다시 시도해주세요.</>}</p><p>받은편지함과 스팸함을 함께 확인해주세요.</p>{emailStatus === "pending" && <button type="button" onClick={() => setSubmitted(false)} style={{ padding: 12, cursor: "pointer" }}>이메일 발송 다시 시도</button>}</div>;
+  if (submitted) return <div role="status" style={{ padding: 24, background: "#F0F4FF", borderRadius: 12, lineHeight: 1.8 }}><h2 style={{ fontSize: "1.4rem", fontWeight: 800 }}>후기가 제출되었습니다. 감사합니다!</h2><p>{emailStatus === "sent" ? <>PDF 자료를 <strong>{email}</strong>로 발송했습니다.</> : <>후기는 저장되었지만 PDF 이메일 발송 확인이 필요합니다. 잠시 후 아래 버튼으로 다시 시도해주세요.</>}</p><p>받은편지함과 스팸함을 함께 확인해주세요.</p><MaterialLinks />{emailStatus === "pending" && <button type="button" onClick={() => setSubmitted(false)} style={{ padding: 12, cursor: "pointer" }}>이메일 발송 다시 시도</button>}</div>;
 
   return (
     <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
@@ -277,7 +278,7 @@ export default function WriteForm({ session }: { session?: { title: string; path
       )}
 
       <div style={{ background: '#F0F4FF', borderRadius: 10, padding: '14px 16px', fontSize: '0.85rem', color: '#444', lineHeight: 1.7 }}>
-        {session ? '후기는 관리자 승인 후 공개됩니다. 후기 제출 후 가입 이메일로 PDF 자료가 자동 발송됩니다.' : <>후기는 <strong>관리자 승인 후</strong> 공개되며, 작성 직후 무료 자료를 받으실 수 있어요!</>}
+        {session ? '후기는 관리자 승인 후 공개됩니다. 후기 제출 후 가입 이메일로 사전 질문지와 실습 가이드 PDF 2종이 자동 발송됩니다.' : <>후기는 <strong>관리자 승인 후</strong> 공개되며, 작성 직후 무료 자료를 받으실 수 있어요!</>}
       </div>
 
       <button

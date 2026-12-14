@@ -4,14 +4,15 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "npm run test:seminar && npm run test:paypal && npm run test:seminar-sms && npm run test:setup-onboarding && npm run test:reels-script && next build",
+    "build": "npm run test:seminar && npm run test:paypal && npm run test:seminar-sms && npm run test:setup-onboarding && npm run test:reels-script && npm run test:vibe-replay && next build",
     "start": "next start",
     "lint": "eslint",
     "test:setup-onboarding": "tsx tests/setup-onboarding.test.ts",
     "test:seminar-sms": "tsx tests/seminar-sms.test.ts",
     "test:paypal": "tsx tests/paypal.test.ts",
     "test:seminar": "tsx tests/seminar-capacity.test.ts && tsx tests/seminar-sessions.test.ts",
-    "test:reels-script": "tsx tests/reels-script.test.ts"
+    "test:reels-script": "tsx tests/reels-script.test.ts",
+    "test:vibe-replay": "tsx tests/vibe-replay.test.ts"
   },
   "dependencies": {
     "@calcom/embed-react": "^1.5.3",

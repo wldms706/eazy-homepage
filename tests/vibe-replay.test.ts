@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import { getVibeReplayEnd, isVibeReplayAvailable, getVibeReplayCountdown, VIBE_REPLAY_DURATION_MS } from '../src/lib/vibe-replay';
+const start = '2026-12-14T10:00:00+09:00';
+const t = Date.parse(start);
+assert.equal(getVibeReplayEnd(start), Date.parse('2026-12-21T10:00:00+09:00'));
+assert.equal(VIBE_REPLAY_DURATION_MS, 168 * 60 * 60 * 1000);
+assert.equal(isVibeReplayAvailable(start, t), true);
+assert.equal(isVibeReplayAvailable(start, t - 1), false);
+assert.equal(isVibeReplayAvailable(start, t + VIBE_REPLAY_DURATION_MS - 1), true);
+assert.equal(isVibeReplayAvailable(start, t + VIBE_REPLAY_DURATION_MS), false);
+assert.equal(isVibeReplayAvailable('invalid', t), false);
+assert.deepEqual(getVibeReplayCountdown(getVibeReplayEnd(start), t), { days: 7, hours: 0, minutes: 0, seconds: 0 });
+assert.deepEqual(getVibeReplayCountdown(getVibeReplayEnd(start), getVibeReplayEnd(start) + 1000), { days: 0, hours: 0, minutes: 0, seconds: 0 });
+const otherStart = '2026-12-15T10:00:00+09:00';
+assert.equal(isVibeReplayAvailable(start, getVibeReplayEnd(start)), false);
+assert.equal(isVibeReplayAvailable(otherStart, getVibeReplayEnd(start)), true);
+console.log('PASS: account-relative 168 hours, exclusive expiry, invalid start, independent accounts and countdown');

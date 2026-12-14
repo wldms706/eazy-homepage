@@ -71,7 +71,7 @@ export default async function LiveReviewsPage() {
           </p>
           <WriteButton />
           <Link href="/live-reviews/vibe-coding-20261126" style={{ display: 'block', margin: '20px auto 0', maxWidth: 420, padding: '16px 20px', background: '#fff', color: '#1744c9', borderRadius: 12, fontWeight: 800, textDecoration: 'none', lineHeight: 1.6 }}>
-            11월 26일 홈페이지 만들기 다시보기<br /><span style={{ fontSize: '0.85rem', fontWeight: 500 }}>다시보기 11/29까지 · 후기 작성 시 PDF 이메일 발송</span>
+            11월 26일 홈페이지 만들기 다시보기<br /><span style={{ fontSize: '0.85rem', fontWeight: 500 }}>첫 시청 시작부터 7일 · 후기 작성 시 PDF 2종 이메일 발송</span>
           </Link>
         </div>
       </section>

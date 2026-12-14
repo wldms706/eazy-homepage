@@ -36,6 +36,7 @@ export default async function CourseDetailPage({
   params: Promise<{ courseId: string }>;
 }) {
   const { courseId } = await params;
+  if (courseId === 'vibe-coding-20261126-private') redirect('/live-reviews/vibe-coding-20261126');
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
 

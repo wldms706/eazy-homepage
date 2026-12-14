@@ -44,6 +44,8 @@ export default async function MyCoursesPage() {
     .order("created_at", { ascending: false });
 
   const orders = (data ?? []) as Order[];
+  const { data: replayAccess } = await admin.from('preview_access').select('first_viewed_at').eq('user_id', user.id).eq('product_slug', 'vibe-coding-20261126-seven-days').maybeSingle();
+  if (replayAccess && !orders.some(o => o.product_id === 'vibe-coding-20261126-private')) orders.push({ order_id: 'FREE_VIBE_REPLAY', product_id: 'vibe-coding-20261126-private', product_name: '바이브코딩으로 홈페이지 만들기 · 무료 라이브', amount: 0, created_at: replayAccess.first_viewed_at });
 
   // 중복 상품 제거
   const seen = new Set<string>();
