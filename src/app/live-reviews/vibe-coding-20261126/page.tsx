@@ -27,16 +27,16 @@ export default async function Page() {
         <strong>가입·로그인 후 무료로 시청할 수 있어요.</strong><p>로그인한 뒤 ‘7일 무료 시청 시작하기’를 누르면 이 계정의 7일 시청 기간이 시작됩니다. 이 페이지를 둘러보는 것만으로는 시작되지 않아요.</p>
         <Link href={`/login?next=${encodeURIComponent(VIBE_REPLAY_PATH)}`} style={{ display: 'inline-block', padding: '14px 20px', background: '#1744c9', color: '#fff', borderRadius: 9, fontWeight: 800, textDecoration: 'none' }}>로그인하고 무료로 보기</Link>
       </section>}
-      <section style={{ padding: 22, background: '#F7F9FF', border: '1px solid #D6E0FF', borderRadius: 12, marginBottom: 32, lineHeight: 1.8 }}>
-        <h2 style={{ fontSize: 19, fontWeight: 800, marginBottom: 10 }}>후기 남기고 실습 자료 2종 받기</h2>
-        <p>수업을 보신 뒤 솔직한 후기를 작성해주세요. 후기 공개 승인과 별개로, 제출하면 가입 이메일로 아래 PDF 2종을 자동 발송해드려요. 좋았던 점과 아쉬웠던 점 모두 괜찮아요.</p>
-        <ul style={{ paddingLeft: 20 }}><li><strong>사전 인터뷰 작성지 · 6페이지</strong><br />우리 샵 정보를 직접 채우고 PRD.md 기획서로 바꾸는 질문지</li><li><strong>홈페이지 제작 실습 가이드 · 18페이지</strong><br />기획서 저장부터 홈페이지 제작·배포까지 따라가는 가이드</li></ul>
-        {hasReview ? <><p>이 계정으로 남긴 후기가 확인됐어요. 자료를 다시 받을 수 있어요.</p><MaterialLinks /></> : <a href="#write-review" style={{ fontWeight: 800, color: '#1744c9' }}>아래에서 후기 작성하고 자료 받기 ↓</a>}
-      </section>
       <section id="write-review" style={{ maxWidth: 560, margin: '0 auto', scrollMarginTop: 24 }}>
         <h2 style={{ fontSize: '1.4rem', fontWeight: 800, marginBottom: 14 }}>수업 후기 남기기</h2>
         <p style={{ lineHeight: 1.8, color: '#555', marginBottom: 20 }}>후기 제출 후 가입 이메일로 PDF 2종이 발송됩니다. 이메일 주소를 확인하고 작성해주세요.</p>
         <WriteForm session={{ title: '2026.11.26 바이브코딩으로 홈페이지 만들기', path: VIBE_REPLAY_PATH }} />
+      </section>
+      <section style={{ padding: 22, background: '#F7F9FF', border: '1px solid #D6E0FF', borderRadius: 12, marginTop: 32, marginBottom: 32, lineHeight: 1.8 }}>
+        <h2 style={{ fontSize: 19, fontWeight: 800, marginBottom: 10 }}>후기 남기고 실습 자료 2종 받기</h2>
+        <p>수업을 보신 뒤 솔직한 후기를 작성해주세요. 후기 공개 승인과 별개로, 제출하면 가입 이메일로 아래 PDF 2종을 자동 발송해드려요. 좋았던 점과 아쉬웠던 점 모두 괜찮아요.</p>
+        <ul style={{ paddingLeft: 20 }}><li><strong>사전 인터뷰 작성지 · 6페이지</strong><br />우리 샵 정보를 직접 채우고 PRD.md 기획서로 바꾸는 질문지</li><li><strong>홈페이지 제작 실습 가이드 · 18페이지</strong><br />기획서 저장부터 홈페이지 제작·배포까지 따라가는 가이드</li></ul>
+        {hasReview ? <><p>이 계정으로 남긴 후기가 확인됐어요. 자료를 다시 받을 수 있어요.</p><MaterialLinks /></> : <a href="#write-review" style={{ fontWeight: 800, color: '#1744c9' }}>아래에서 후기 작성하고 자료 받기 ↓</a>}
       </section>
     </main>
   </div>;
